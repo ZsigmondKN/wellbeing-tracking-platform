@@ -1,0 +1,2 @@
+class ManagerDashboardController < ApplicationController
+end
