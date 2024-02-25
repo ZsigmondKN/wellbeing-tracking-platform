@@ -1,0 +1,40 @@
+%header.navbar.navbar-expand-lg.bg-light.mb-3
+  .container-fluid
+    = link_to '/', class: 'navbar-brand' do
+      = image_pack_tag 'images/hayt_logo.png', height: 40
+    %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
+      %span.navbar-toggler-icon
+    #navbar-content.navbar-collapse.collapse.d-flex.justify-content-between
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-house-fill
+          Home
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-clipboard2-data
+          View Last Reports
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-pie-chart-fill
+          View Report History
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-calendar4-event
+          Schedule New Report
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-arrow-down-up
+          Submit New Report
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-person-circle
+          Account
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-gear-fill
+          Settings
+      %nav.navbar-nav
+        = link_to '/', class: 'active nav-link' do
+          %i.bi-x
+          Logout
+    
