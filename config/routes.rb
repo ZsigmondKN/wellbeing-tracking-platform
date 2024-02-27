@@ -7,5 +7,5 @@ Rails.application.routes.draw do
   resources :manager_dashboard, only: [:index]
   resources :contact_us, only: [:index]
   # Defines the root path route ("/")
-  root "sessions#new"
+  root "sessions#login"
 end

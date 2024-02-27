@@ -8,7 +8,7 @@
           .card-body
             = form_for :session, url: login_path do |f|
               .form-group
-                = f.label :username, 'User name'
+                = f.label :username, 'Username'
                 = f.text_field :username, class: 'form-control'
               .form-group
                 = f.label :password, 'Password'
