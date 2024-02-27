@@ -1,0 +1,17 @@
+%main
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        .card
+          .card-header
+            %h4 Welcome to HAYT
+          .card-body
+            = form_for :session, url: login_path do |f|
+              .form-group
+                = f.label :username, 'User name'
+                = f.text_field :username, class: 'form-control'
+              .form-group
+                = f.label :password, 'Password'
+                = f.password_field :password, class: 'form-control'
+              .form-group
+                = f.submit 'Login', class: 'btn btn-primary'
