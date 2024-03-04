@@ -7,39 +7,41 @@
   %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }
 
 %body
-  %header
-    %h1 
-      = image_pack_tag 'images/hayt_logo.png'
+  %section.what
+    .content-wrapper
+      = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+      %div
+        %h2 What is HAYT?
+        %ul
+          %li How Are You Today?
+          %li Providing a drop-in for people to check on their mental health.
+          %li Take one of our wellbeing assessments!
+        %button.stbtn Start Now!
+        -# Should link to login
 
-  %section
-    %h2 What is HAYT?
-    %ul
-      %li How Are You Today?
-      %li Providing a drop in for people to check on their mental health.
-      %li Take one of our wellbeing assessments!
+  %section.grid-container
+    %section.who
+      %h2 Who is this for?
+      %p This tool is for everyone - whether you're a workaholic, a chill-at-home enthusiast, a boss, intern, or the decision-maker at your desk.
 
-  %section
-    %h2 Who is this for?
-    %p This tool is for everyone - whether you're a workaholic, a chill-at-home enthusiast, a boss, intern, or the decision-maker at your desk.
-  
-  %section
-    %h2 Here's what you could do
-    %ol
-      %li Create an account 
-      %li Take our wellbeing survey
-      %li See what help you can get
+    %section.you
+      %h2 Here's what you could do
+      %ol
+        %li Create an account 
+        %li Take our wellbeing survey
+        %li See what help you can get
 
-  %section
-    %h2 What we offer to individuals
-    %ol
-      %li Take a wellbeing survey whenever you'd like
-      %li Be signposted to where you can get help
-      %li You can track your responses over time!
+    %section.offer
+      %h2 What we offer to individuals
+      %ol
+        %li Take a wellbeing survey whenever you'd like
+        %li Be signposted to where you can get help
+        %li You can track your responses over time!
 
-    %h2 What we offer to Employers
-    %ol
-      %li You're an individual to
-      %li View the wellbeing of your department. We provide the tools for that
+      %h2 What we offer to Employers
+      %ol
+        %li You're an individual as well!
+        %li View the wellbeing of your department. We provide the tools for that
 
 
 
