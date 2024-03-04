@@ -1,0 +1,111 @@
+.row
+  %h1
+    #{content_tag(:u, "Contact us")} 
+  .col
+    .box(style="background-color: #F0F0F0; padding: 10px;border-radius: 25px;outline-style: outset;outline-color: grey;")
+      %p
+        Whatever you're doing, whatever you need. We're ready to help!
+        %br Still have a question? For an instant answer, please call a member of the team on one of the numbers below. 
+        Or just send us an email! We will be in touch within 1-2 working days.   
+  .col
+    .box(style="padding: 10px;outline-style: outset;outline-color: #A52A2A;")
+      %h2
+        Important!
+      %p
+        If you feel you need immediate support, please contact the NHS on 111 or in an immediate risk 999.
+  %p 
+    Dev-note: 
+    %br The table will only be visible to respective user's role
+  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#manager-table' }, aria: { controls: 'manager-table', expanded: 'false' } }
+    Manager
+
+  #manager-table.collapse
+    .box(style=" margin:10px; padding: 10px;border-radius: 25px;outline-style: outset;outline-color: grey;")
+      %table.table
+        %thead
+          %tr
+            %th
+              Learn more about HAYT
+            %th
+              https://antzuk.com/how-are-you-today.php
+          %tr
+            %th
+              Request help directly to HAYT 
+            %th
+              Fill the enquiry form below
+          %tr
+            %th
+              Found a bug related to the survey or view?
+            %th
+              example@email.com 
+
+
+  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#staff-table' }, aria: { controls: 'staff-table', expanded: 'false' } }
+    Staff
+
+  #staff-table.collapse
+    .box(style=" margin:10px; padding: 10px;border-radius: 25px;outline-style: outset;outline-color: grey;")
+      %table.table
+        %thead
+          %tr
+            %th
+              Learn more about HAYT
+            %th
+              https://antzuk.com/how-are-you-today.php
+          %tr
+            %th
+              Contact your manager
+            %th
+              example@email.com
+          %tr
+            %th
+              Request help directly to HAYT 
+            %th
+              Fill the enquiry form below
+          %tr
+            %th
+              Found a bug related to the survey or view?
+            %th
+              example@email.com        
+
+  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#nonuser-table' }, aria: { controls: 'nonuser-table', expanded: 'false' } }
+    Non-User (unregistered)
+
+  #nonuser-table.collapse
+    .box(style=" margin:10px; padding: 10px;border-radius: 25px;outline-style: outset;outline-color: grey;")
+      %table.table
+        %thead
+          %tr
+            %th
+              Learn more about HAYT
+            %th
+              https://antzuk.com/how-are-you-today.php
+          %tr
+            %th
+              Are you a manager and interested with our service? 
+              %br Register your company now!
+            %th
+              example@email.com
+
+.box(style=" margin:10px; padding: 10px;border-radius: 25px;outline-style: outset;outline-color: grey;")
+  %form(novalidate: true)
+    %fieldset
+      %legend Enquiry Form
+      .row(style=" margin:10px; padding: 10px;border-radius: 25px;")
+        %label{:for => "name"} Name:
+        %input{:type => "text", :name => "name", :required => true}
+
+        %label{:for => "organisation"} Organisation:
+        %input{:type => "text", :name => "organisation"}
+    
+        %label{:for => "telephone"} Telephone:
+        %input{:type => "tel", :name => "telephone"}
+
+        %label{:for => "email"} Email:
+        %input{:type => "email", :name => "email", :required => true}
+
+        %label{:for => "enquiry"} Enquiry:
+        %textarea{:name => "enquiry", :required => true}
+
+        %button{:type => "button", :onclick => "alert('Thank you for your enquiry!')"} Submit Enquiry
+

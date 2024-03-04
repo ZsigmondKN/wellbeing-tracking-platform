@@ -7,7 +7,7 @@
     %meta{ :'http-equiv' => 'X-UA-Compatible', content: 'IE=edge' }
     %meta{ name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no" }
 
-    %link{ rel: "icon", type: "image/png", href: image_url('hayt_favicon.png') }
+    = favicon_pack_tag "images/hayt_logo.png", rel: "icon", type: "image/png"
 
 
 
@@ -52,7 +52,7 @@
       .container-fluid
         .d-flex.justify-content-between.p-3
           %nav.navbar-nav
-            = link_to '/', class: 'active nav-link' do
+            = link_to '/contact_us', class: 'active nav-link' do
               %i.bi-question
               Contact Us
           %nav.navbar-nav
