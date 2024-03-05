@@ -6,7 +6,7 @@ class SessionsController < ApplicationController
     user = User.find_by(email: params[:session][:email])
     if user&.authenticate(params[:session][:password])
 
-      redirect_to home_index_path, notice: "Logged in!"
+      redirect_to home_path, notice: "Logged in!"
     else
       flash.now[:alert] = "Invalid email or password"
       render 'login'
