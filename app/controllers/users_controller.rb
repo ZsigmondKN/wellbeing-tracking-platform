@@ -12,7 +12,7 @@ class UsersController < ApplicationController
       redirect_to root_path, notice: 'Registered successfully.'
     else
 
-      render :new
+      render 'register'
     end
   end
 
