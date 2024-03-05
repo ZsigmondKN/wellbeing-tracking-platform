@@ -3,7 +3,7 @@ class SessionsController < ApplicationController
   end
 
   def create
-    user = User.find_by(username: params[:session][:username])
+    user = User.find_by(email: params[:session][:email])
     if user&.authenticate(params[:session][:password])
 
       redirect_to home_index_path, notice: "Logged in!"

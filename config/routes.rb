@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
-  get 'register', to: 'sessions#register', as: 'register_registration'
-  post 'users', to: 'sessions#create', as: 'registration'
+  get 'register', to: 'users#new'
+  post 'users', to: 'users#create', as: 'registration'
 
   get 'backtologin', to: 'sessions#login'
 
