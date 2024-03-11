@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
-  get 'login', to: 'sessions#new'
+  get 'register', to: 'users#new'
+  post 'users', to: 'users#create', as: 'registration'
+
+  get 'backtologin', to: 'sessions#login'
+
+  #get 'login', to: 'sessions#new', as: 'login'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'
 
@@ -9,5 +14,5 @@ Rails.application.routes.draw do
   resources :manager_dashboard, only: [:index]
   resources :contact_us, only: [:index]
   # Defines the root path route ("/")
-  root "sessions#login"
+  root "pages#home"
 end

@@ -3,13 +3,13 @@ class SessionsController < ApplicationController
   end
 
   def create
-    user = User.find_by(username: params[:session][:username])
+    user = User.find_by(email: params[:session][:email])
     if user&.authenticate(params[:session][:password])
 
       redirect_to home_path, notice: "Logged in!"
     else
       flash.now[:alert] = "Invalid email or password"
-      render 'new'
+      render 'login'
     end
   end
 
