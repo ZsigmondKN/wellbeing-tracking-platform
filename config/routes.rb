@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   resources :manager_dashboard, only: [:index]
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
+  resources :privacy_policy
 
   # Defines the root path route ("/")
   root "pages#home"
