@@ -1,0 +1,33 @@
+
+.flex-item.tracking-in-expand
+  %h1
+    #{content_tag(:b, "Account")} 
+
+%main
+
+  %button.alert.flex-item
+    Account
+
+  %button.alert.flex-item
+    Change Password
+
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        .card
+          .card-header
+            %h4 Edit Account
+          .card-body
+            = form_for :user, url: registration_path do |f|
+              .form-group
+                = f.label :email, 'Email'
+                = f.email_field :email, class: 'form-control'
+              .form-group
+                = f.label :company_code, 'Company Code'
+                = f.text_field :company_code, class: 'form-control'
+              .form-group 
+                = f.label :department, 'Department'
+                = f.text_field :department, class: 'form-control'
+              .form-group
+                = f.submit 'Update', class: 'btn btn-primary'
+                = link_to 'Back to Login', backtologin_path, class: 'btn btn-secondary'
