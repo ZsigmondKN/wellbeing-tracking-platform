@@ -37,24 +37,6 @@
   .card-footer(style='text-align: center;')
     = link_to 'Submit', '/journeys/dashboard', class: 'btn btn-outline-primary ms-auto'
 
-.card(style='content-align: center; margin:10px;')
-  .card-header.d-flex.align-items-center
-    %h1 Functional Questions
-
-  - @journeys.each do |journey|
-    %h2= journey.jType
-    %p= journey.question
-    = simple_form_for(journey) do |f|
-      .card-body
-        = f.input :answer, as: :radio_buttons, collection: [['As bas as it gets', 1], ['Could be better', 2], ['Ok', 3], ['No real worries', 4], ['As good as it gets', 5]]
-      = f.submit
-  .card-footer(style='text-align: center;')
-    = link_to 'Submit', '/journeys/dashboard', class: 'btn btn-outline-primary ms-auto'
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Submit For real
-    = link_to 'Back', '/journeys/dashboard', class: 'btn btn-link ms-auto'
-
 
 
 .card(style='text-align: center; margin:10px ;margin-left:40%;margin-right:40%;')
