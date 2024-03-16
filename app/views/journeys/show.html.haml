@@ -1,0 +1,16 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Journey details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Type:
+          %dd.col-md-9= @journey.jType
+          %dt.col-md-3 Question:
+          %dd.col-md-9= @journey.question
+          %dt.col-md-3 Answer:
+          %dd.col-md-9= @journey.answer
+      .card-footer.d-flex
+        = link_to 'Edit', edit_journey_path(@journey), class: 'btn btn-link'
+        = link_to 'Back', journeys_path, class: 'btn btn-link ms-auto'

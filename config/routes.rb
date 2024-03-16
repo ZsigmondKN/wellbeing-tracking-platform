@@ -15,6 +15,12 @@ Rails.application.routes.draw do
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
   resources :privacy_policy
+  resources :journeys do
+    collection do
+      get '/admin', to: 'journeys#admin'
+      get '/dashboard', to: 'journeys#dashboard'
+    end
+  end
 
   # Defines the root path route ("/")
   root "pages#home"
