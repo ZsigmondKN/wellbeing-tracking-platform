@@ -21,7 +21,8 @@ Rails.application.routes.draw do
       get '/dashboard', to: 'journeys#dashboard'
     end
   end
+  resources :wellbeing_surveys, only: [:new, :create]
+  get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
 
-  # Defines the root path route ("/")
   root "pages#home"
 end
