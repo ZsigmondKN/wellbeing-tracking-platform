@@ -1,2 +1,3 @@
 class AccountController < ApplicationController
+    
 end
