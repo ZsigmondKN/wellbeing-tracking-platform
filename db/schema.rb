@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_03_05_021059) do
+ActiveRecord::Schema[7.0].define(version: 2024_03_18_090457) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -29,6 +29,14 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_05_021059) do
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
 
+  create_table "journeys", force: :cascade do |t|
+    t.string "jType"
+    t.text "question"
+    t.integer "answer"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.string "session_id", null: false
     t.text "data"
@@ -39,12 +47,39 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_05_021059) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "email"
-    t.string "password_digest"
-    t.string "company_code"
-    t.string "department"
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  end
+
+  create_table "wellbeing_surveys", force: :cascade do |t|
+    t.integer "surveyID"
+    t.integer "userID"
+    t.integer "optimism"
+    t.integer "useful"
+    t.integer "relaxed"
+    t.integer "problems"
+    t.integer "thinking"
+    t.integer "closeness"
+    t.integer "decisiveness"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["closeness"], name: "index_wellbeing_surveys_on_closeness"
+    t.index ["decisiveness"], name: "index_wellbeing_surveys_on_decisiveness"
+    t.index ["optimism"], name: "index_wellbeing_surveys_on_optimism"
+    t.index ["problems"], name: "index_wellbeing_surveys_on_problems"
+    t.index ["relaxed"], name: "index_wellbeing_surveys_on_relaxed"
+    t.index ["thinking"], name: "index_wellbeing_surveys_on_thinking"
+    t.index ["useful"], name: "index_wellbeing_surveys_on_useful"
   end
 
 end

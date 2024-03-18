@@ -1,0 +1,29 @@
+-# Journey part of the questions
+
+
+%head
+  %title HAYT Home
+  %meta{ charset: 'utf-8' }
+  %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }
+
+%body
+  %section.what
+    .content-wrapper
+      = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+      %div
+        %h2.tracking-in-expand Journey Questions
+        %ul.tracking-in-expand
+          %li How Are You Today?
+          %li In addition to the Edinburgh and Warwick questions these questions can be filled in each time 
+          %li You can track any changes over the time
+          %br 
+          = link_to 'Ready for another submission?', '/journeys', class: 'stbtn', style: 'text-decoration: none;'
+
+  %section.grid-container(style="grid-template-columns: repeat(3, auto); ")
+    - @journeys.each do |journey|
+      %section.confidence
+        %h2= journey.jType
+        %p= journey.answer
+    
+
+  %footer

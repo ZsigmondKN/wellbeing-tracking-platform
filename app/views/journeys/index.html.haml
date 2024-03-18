@@ -1,0 +1,46 @@
+.card
+  .card-header.d-flex.align-items-center
+    %h1 Journey Questions
+  
+
+  - @journeys.each do |journey|
+    .card(style='text-align: center; margin:10px;')
+      .card-header
+        %h2= journey.jType
+
+      %p= journey.question
+      
+      .card-footer
+        %h5 Scale:
+        .wrapper{style:'margin:10px;'}
+          .radio
+            %label
+              %input{name: "scale", type: "radio", value: "1"}
+              As bad as it gets
+          .radio
+            %label
+              %input{name: "scale", type: "radio", value: "2"}
+              Could be better
+          .radio
+            %label
+              %input{name: "scale", type: "radio", value: "3"}
+              Ok
+          .radio
+            %label
+              %input{name: "scale", type: "radio", value: "4"}
+              No real worries
+          .radio
+            %label
+              %input{name: "scale", type: "radio", value: "5"}
+              As good as it gets     
+
+  .card-footer(style='text-align: center;')
+    = link_to 'Submit', '/journeys/dashboard', class: 'btn btn-outline-primary ms-auto'
+
+
+
+.card(style='text-align: center; margin:10px ;margin-left:40%;margin-right:40%;')
+  .card-footer
+    = link_to 'Admin Side', '/journeys/admin', class: 'btn btn-outline-secondary ms-auto'
+      
+  

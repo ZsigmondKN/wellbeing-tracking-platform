@@ -9,7 +9,7 @@ class UsersController < ApplicationController
     if @user.save
 
       session[:user_id] = @user.id
-      redirect_to root_path, notice: 'Registered successfully.'
+      redirect_to backtologin_path, notice: 'Registered successfully.'
     else
 
       render 'register'
