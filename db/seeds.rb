@@ -7,7 +7,7 @@
 #   Character.create(name: "Luke", movie: movies.first)
 
 
-# User.create!([{username: "test", password: "123456"}])
+User.where(email:'test@sheffield.ac.uk').first_or_create(password:'testtest', password_confirmation:'testtest')
 
 # Array of hashes representing dummy data
 companies = [

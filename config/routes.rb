@@ -1,14 +1,13 @@
 Rails.application.routes.draw do
-  get 'register', to: 'users#new'
-  post 'users', to: 'users#create', as: 'registration'
+  devise_for :users, path: '', path_names: { sign_in: 'login', sign_up: 'register' }
+
 
   get 'backtologin', to: 'sessions#login'
-
-  #get 'login', to: 'sessions#new', as: 'login'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'
 
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get 'register', to: 'users#register', as: 'register'
+
   get '/home', to: 'pages#home'
 
   resources :manager_dashboard, only: [:index]

@@ -1,15 +1,20 @@
 - content_for :title, 'Log In'
 
-.row.justify-content-center
-  .col-sm-6.col-lg-4
-    .card.card-light
-      = simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
-        .card-header
-          Log In
-        .card-body
-          = f.input :email, autofocus: true, required: true
-          = f.input :password, required: true
-        .card-footer
-          %button.btn.btn-primary{ type: :submit }
-            Log in
-          .mt-3= render "devise/shared/links"
+%main
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        .card
+          .card-header
+            %h4 Welcome to HAYT
+          .card-body
+            = form_for(resource, as: resource_name, url: session_path(resource_name), html: { method: :post }) do |f|
+              .form-group
+                = f.label :email
+                = f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control'
+              .form-group
+                = f.label :password
+                = f.password_field :password, autocomplete: "current-password", class: 'form-control'
+              .form-group
+                = f.submit 'Log in', class: 'btn btn-primary'
+                = link_to 'Register', new_registration_path(resource_name), class: 'btn btn-secondary'
