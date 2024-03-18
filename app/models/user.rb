@@ -3,8 +3,10 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  company_code           :string
 #  current_sign_in_at     :datetime
 #  current_sign_in_ip     :string
+#  department             :string
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  last_sign_in_at        :datetime

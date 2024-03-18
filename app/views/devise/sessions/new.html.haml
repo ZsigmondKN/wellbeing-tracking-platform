@@ -8,13 +8,13 @@
           .card-header
             %h4 Welcome to HAYT
           .card-body
-            = form_for :session, url: login_path do |f|
+            = form_for(resource, as: resource_name, url: session_path(resource_name), html: { method: :post }) do |f|
               .form-group
-                = f.label :email, 'Email'
-                = f.text_field :email, class: 'form-control'
+                = f.label :email
+                = f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control'
               .form-group
-                = f.label :password, 'Password'
-                = f.password_field :password, class: 'form-control'
+                = f.label :password
+                = f.password_field :password, autocomplete: "current-password", class: 'form-control'
               .form-group
-                = f.submit 'Login', class: 'btn btn-primary'
-                = link_to 'Register', register_path, class: 'btn btn-secondary'
+                = f.submit 'Log in', class: 'btn btn-primary'
+                = link_to 'Register', new_registration_path(resource_name), class: 'btn btn-secondary'
