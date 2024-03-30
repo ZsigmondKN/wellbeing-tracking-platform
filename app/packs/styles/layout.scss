@@ -19,7 +19,7 @@ body {
 .header-size {
   height: 10vh;
   min-height: 50px;
-  max-height: 80px;
+  max-height: 200px;
   padding: 0;
 }
 
@@ -35,6 +35,12 @@ body {
 
 .logo-image {
   padding-left: 10px;
+  width: auto;
+  height: calc(5px + 7vh);
+}
+
+.nav-link {
+  font-size: calc(2px + 2vh);
 }
 
 .nav-right {
@@ -43,13 +49,13 @@ body {
 
 .navbar-toggler {
   margin-right: 10px;
-  font-size: 1em;
+  font-size: 2vh;
 }
 
 .footer-size {
   height: 10vh;
   min-height: 50px;
-  max-height: 80px;
+  max-height: 200px;
 }
 
 
