@@ -1,10 +1,11 @@
-%header.navbar.navbar-expand-lg.bg-light.mb-3
-  .container-fluid
+%header.navbar.navbar-expand-xl.bg-light.mb-3
+  .container-fluid.header-size
     = link_to '/', class: 'navbar-brand' do
-      = image_pack_tag 'images/hayt_logo.png', height: 40
+      = image_pack_tag 'images/hayt_logo.png', height: 40, class: 'logo-image'
     %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
       %span.navbar-toggler-icon
-    #navbar-content.navbar-collapse.collapse.d-flex.justify-content-between
+    #navbar-content.navbar-collapse.collapse.justify-content-between.nav-right
+      .d-flex
       %nav.navbar-nav
         = link_to '/', class: 'active nav-link' do
           %i.bi-house-fill
@@ -34,8 +35,8 @@
           %i.bi-gear-fill
           Settings
       %nav.navbar-nav
-      - if user_signed_in?
-        = link_to destroy_user_session_path, method: :delete, class: 'active nav-link' do
-          %i.bi-x
-          Logout
+        - if user_signed_in?
+          = link_to destroy_user_session_path, method: :delete, class: 'active nav-link' do
+            %i.bi-x
+            Logout
     

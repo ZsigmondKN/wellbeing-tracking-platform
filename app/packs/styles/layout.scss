@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  min-height: 80vh;
   display: flex;
   flex-direction: column;
 
@@ -16,15 +16,40 @@ body {
   }
 }
 
-.btn-primary {
-  /* Override styles here */
-  background-color: #66db34; /* Custom background color */
-  color: #fff; /* Custom text color */
-  border-color: #3498db; /* Custom border color */
+.header-size {
+  height: 10vh;
+  min-height: 50px;
+  max-height: 80px;
+  padding: 0;
 }
 
-.btn-primary:hover {
-  /* Override hover styles here */
-  background-color: #2980b9; /* Custom hover background color */
-  border-color: #2980b9; /* Custom hover border color */
+.navbar {
+  padding: 0;
 }
+
+.navbar-collapse.show {
+  padding: 20px;
+  background-color: #f8f9fa;
+  z-index: 1;
+}
+
+.logo-image {
+  padding-left: 10px;
+}
+
+.nav-right {
+  padding-right: 10px;
+}
+
+.navbar-toggler {
+  margin-right: 10px;
+  font-size: 1em;
+}
+
+.footer-size {
+  height: 10vh;
+  min-height: 50px;
+  max-height: 80px;
+}
+
+

@@ -28,7 +28,7 @@
 
     - else
       %header.navbar.navbar-expand-lg.bg-light.mb-3
-        .container-fluid
+        .container-fluid.header-size
           = link_to '#', class: 'navbar-brand' do
             %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
             %span.navbar-toggler-icon
@@ -50,12 +50,12 @@
 
     %footer.footer.bg-light
       .container-fluid
-        .d-flex.justify-content-between.p-3
-          %nav.navbar-nav
+        .d-flex.justify-content-between
+          %nav.navbar-nav.footer-size.justify-content-center
             = link_to '/contact_us', class: 'active nav-link' do
               %i.bi-question
               Contact Us
-          %nav.navbar-nav
+          %nav.navbar-nav.footer-size.justify-content-center
             = link_to '/', class: 'active nav-link' do
               %i.bi-book
               Privacy Policy
