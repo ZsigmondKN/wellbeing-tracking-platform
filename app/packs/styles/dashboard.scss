@@ -1,19 +1,28 @@
+@import 'colors';
 
-.manager-card {
-  display: inline;
-  height: 80vh;
-  background-color: rgb(0, 255, 255);
+.placeholder-picture {
+  height: 300px;
 }
 
-.manager-card2 {
-  background-color: #6a9cff;
-  display: table-row; 
+.dashboard-back {
+  background-color: $background-color-lightest;
+  margin: 12px 0;
+  height: calc(80vh - 24px);
+  border-radius: 7px;
+  border: 3px solid $background-color-darkest;
 }
 
-.test {
-  background-color: #7c9def;
-  display: table;
-  height: 80vh;
+.dashboard-box-holder {
+  display: flex;
+  padding: 5px;
+}
+
+.dashboard-box {
+  border-radius: 7px;
+  border: 3px solid $background-color-darkest;
+  padding: 10px;
+  margin: 5px;
   width: 100%;
-  margin: 0;
+  height: calc(80vh - 24px - 25px);
 }
+
