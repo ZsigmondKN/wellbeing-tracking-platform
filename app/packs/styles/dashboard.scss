@@ -1,28 +1,90 @@
 @import 'colors';
 
-.placeholder-picture {
-  height: 300px;
-}
-
 .dashboard-back {
   background-color: $background-color-lightest;
   margin: 12px 0;
-  height: calc(80vh - 24px);
+  height: calc(80vh - 25px);
   border-radius: 7px;
   border: 3px solid $background-color-darkest;
 }
 
 .dashboard-box-holder {
   display: flex;
-  padding: 5px;
+  padding: 0 5px;
 }
 
 .dashboard-box {
   border-radius: 7px;
   border: 3px solid $background-color-darkest;
   padding: 10px;
-  margin: 5px;
-  width: 100%;
-  height: calc(80vh - 24px - 25px);
+  margin: 10px 5px;
+  height: calc(80vh - 50px);
 }
 
+.dashboard-header {
+  height: calc(80vh - 20px - 70vh);
+  font-size: 4vh;
+}
+
+.dashboard-diagram {
+  height: calc(80vh - 20px - 40vh);
+  display: flex;
+  justify-content: center;
+}
+
+.placeholder-picture {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.dashboard-description {
+  height: calc(80vh - 20px - 60vh);
+  font-size: 2vh;
+}
+
+.dashboard-button-box {
+  height: calc(80vh - 15px - 70vh);
+  font-size: 2vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.dashboard-button {
+  background-color: $background-color-mild;
+  border: none;
+  border-radius: 7px;
+  padding: calc(5px + 0.5vh);
+  width: 100%;
+  border: 2px solid $background-color-dark;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-box-holder {
+    display: block;
+    padding: 0;
+  }
+
+  .dashboard-box {
+    margin: 10px;
+  }
+
+  .dashboard-back {
+    height: calc(160vh - 65px);
+  }
+  @media (orientation: landscape) {
+    .dashboard-description {
+      font-size: 2.5vh;
+    }
+  }
+  
+  @media (orientation: portrait) {
+    .dashboard-description {
+      // font-size: 4vw;
+      font-size: 1.6vh;
+    }
+  }
+}
