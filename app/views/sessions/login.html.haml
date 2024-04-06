@@ -8,10 +8,12 @@
           .card-body
             = form_for :session, url: login_path do |f|
               .form-group
-                = f.text_field :email, class: 'form-control rounded-pill', placeholder: 'Email'
+                = f.label :email
+                = f.text_field :email, class: 'form-control rounded-pill'
               %br/
               .form-group
-                = f.password_field :password, class: 'form-control rounded-pill', placeholder: 'Password'
+                = f.label :password
+                = f.password_field :password, class: 'form-control rounded-pill'
               %br/
               .form-group
                 = f.submit 'Login', class: 'btn btn-primary btn-block rounded-pill'
