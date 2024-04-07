@@ -1,0 +1,24 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Journey Survey details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Confidence:
+          %dd.col-md-9= @journey_survey.confidence
+          %dt.col-md-3 Wellbeing:
+          %dd.col-md-9= @journey_survey.wellbeing
+          %dt.col-md-3 Relationship:
+          %dd.col-md-9= @journey_survey.relationship
+          %dt.col-md-3 Financial:
+          %dd.col-md-9= @journey_survey.financial
+          %dt.col-md-3 Stress:
+          %dd.col-md-9= @journey_survey.stress
+          %dt.col-md-3 Alcohol:
+          %dd.col-md-9= @journey_survey.alcohol
+          %dt.col-md-3 Exercise:
+          %dd.col-md-9= @journey_survey.exercise
+      .card-footer.d-flex
+        = link_to 'Edit', edit_journey_survey_path(@journey_survey), class: 'btn btn-link'
+        = link_to 'Back', journey_surveys_path, class: 'btn btn-link ms-auto'
