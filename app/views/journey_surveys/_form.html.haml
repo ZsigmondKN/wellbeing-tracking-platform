@@ -4,10 +4,14 @@
   .card-body
     - @journey_survey.attributes.keys.each do |attribute|
       - unless attribute == 'id' || attribute == 'created_at' || attribute == 'updated_at'
-        = f.input attribute, 
-                  label: "How would you rate your #{attribute}?",
-                  collection: { 'Very Low' => 1, 'Low' => 2, 'Moderate' => 3, 'High' => 4, 'Very High' => 5 },
-                  as: :radio_buttons, wrapper_html: { class: 'mb-3' } 
+        .card(style='text-align: center; margin:10px;')
+          .card-header(style="text-transform: capitalize;")
+            %td= attribute
+          .card-body
+            = f.input attribute, 
+                      label: "How would you rate your #{attribute}?",
+                      collection: { 'As bad as it gets' => 1, 'Could be better' => 2, 'Ok' => 3, 'No real worries' => 4, 'As good as it gets' => 5 },
+                      as: :radio_buttons, wrapper_html: { class: 'mb-3' } 
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }
