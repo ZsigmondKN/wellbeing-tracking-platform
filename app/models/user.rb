@@ -30,4 +30,12 @@ class User < ApplicationRecord
          :trackable
 
   enum role: { admin: 0, manager: 1, user: 2 }
+
+  after_initialize :set_default_role, if: :new_record?
+
+  private
+
+  def set_default_role
+    self.role ||= :user
+  end
 end
