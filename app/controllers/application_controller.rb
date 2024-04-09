@@ -12,6 +12,17 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  def after_sign_in_path_for(resource)
+    case resource.role
+    when "admin"
+      admin_dashboard_path
+    when "manager"
+      manager_dashboard_path
+    else
+      root_path
+    end
+  end
+
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :password, :password_confirmation, :company_code, :department])
     devise_parameter_sanitizer.permit(:account_update, keys: [:email, :password, :password_confirmation, :current_password, :company_code, :department])

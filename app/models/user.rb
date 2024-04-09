@@ -14,6 +14,7 @@
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
+#  role                   :integer
 #  sign_in_count          :integer          default(0), not null
 #
 # Indexes
@@ -27,4 +28,6 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
          :trackable
+
+  enum role: { admin: 0, manager: 1, user: 2 }
 end
