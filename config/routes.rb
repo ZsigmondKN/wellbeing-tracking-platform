@@ -10,7 +10,13 @@ Rails.application.routes.draw do
 
   get '/home', to: 'pages#home'
 
+  get 'employee_dashboard', to: 'employee_dashboard#index'
+  get 'manager_dashboard', to: 'manager_dashboard#index'
+  get 'admin_dashboard', to: 'admin_dashboard#index'
+  resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
+  resources :admin_dashboard, only: [:index]
+
   resources :admin_clients
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
@@ -21,6 +27,12 @@ Rails.application.routes.draw do
       get '/dashboard', to: 'journeys#dashboard'
     end
   end
+  resources :journey_surveys do
+    collection do
+      get '/admin', to: 'journey_surveys#admin'
+    end
+  end
+
   resources :wellbeing_surveys, only: [:new, :create]
   get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
 

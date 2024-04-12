@@ -24,19 +24,14 @@
 
   %body
     - if user_signed_in?
-      = render partial: 'layouts/manager_header'
-
+      - if current_user.admin?
+        = render partial: 'layouts/admin_header'
+      - if current_user.manager?
+        = render partial: 'layouts/manager_header'
+      - else
+        = render partial: 'layouts/employee_header'
     - else
-      %header.navbar.navbar-expand-lg.bg-light
-        .container-fluid.header-size
-          = link_to '#', class: 'navbar-brand' do
-            %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
-            %span.navbar-toggler-icon
-          #navbar-content.navbar-collapse.collapse
-            %nav.navbar-nav
-              = link_to '/', class: 'active nav-link' do
-                %i.bi-house-fill
-                Home
+      = render partial: 'layouts/visitor_header'
 
     - if flash.present?
       .container-fluid.flash-messages
