@@ -11,21 +11,17 @@
           %i.bi-house-fill
           Home
       %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-clipboard2-data
-          View Last Reports
+        = link_to '/wellbeing_surveys', class: 'active nav-link' do
+          %i.bi-clipboard-minus
+          Survey Questions
+      %nav.navbar-nav
+        = link_to '/journey_surveys', class: 'active nav-link' do
+          %i.bi-buildings-fill
+          Clients
       %nav.navbar-nav
         = link_to '/', class: 'active nav-link' do
-          %i.bi-pie-chart-fill
-          View Report History
-      %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-calendar4-event
-          Schedule New Report
-      %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-arrow-down-up
-          Submit New Report
+          %i.bi-pie-chart
+          Statistics
       %nav.navbar-nav
         = link_to '/account', class: 'active nav-link' do
           %i.bi-person-circle
