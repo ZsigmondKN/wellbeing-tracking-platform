@@ -72,6 +72,8 @@ gem 'sanitize_email'
 gem 'sentry-ruby'
 gem 'sentry-rails'
 
+gem 'rails-controller-testing'
+
 group :development do
   gem 'letter_opener'
   gem 'annotate'
