@@ -10,7 +10,9 @@ Rails.application.routes.draw do
 
   get '/home', to: 'pages#home'
 
+  resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
+  resources :admin_dashboard, only: [:index]
   resources :admin_clients
   resources :contact_us, only: [:index]
   resources :account, only: [:index]

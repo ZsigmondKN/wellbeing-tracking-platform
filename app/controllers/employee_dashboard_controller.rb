@@ -1,0 +1,2 @@
+class EmployeeDashboardController < ApplicationController
+end
