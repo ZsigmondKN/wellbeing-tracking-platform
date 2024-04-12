@@ -2,26 +2,31 @@
   .container.mt-5
     .row.justify-content-center
       .col-md-6
-        .card
-          .card-header
+        .card.shadow-lg.p-3.mb-5.bg-white.rounded
+          .card-header.text-center
             %h4 Register an Account
           .card-body
             = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :post }) do |f|
               .form-group
                 = f.label :email, 'Email'
-                = f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control'
+                = f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control rounded-pill'
+              %br/
               .form-group
                 = f.label :password, 'Password'
-                = f.password_field :password, autocomplete: "new-password", class: 'form-control'
+                = f.password_field :password, autocomplete: "new-password", class: 'form-control rounded-pill'
+              %br/
               .form-group
                 = f.label :password_confirmation, 'Confirm Password'
-                = f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control'
+                = f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control rounded-pill'
+              %br/
               .form-group
                 = f.label :company_code, 'Company Code'
-                = f.text_field :company_code, class: 'form-control'
+                = f.text_field :company_code, class: 'form-control rounded-pill'
+              %br/
               .form-group
                 = f.label :department, 'Department'
-                = f.text_field :department, class: 'form-control'
+                = f.text_field :department, class: 'form-control rounded-pill'
+              %br/
               .form-group
-                = f.submit 'Register', class: 'btn btn-primary'
-                = link_to 'Back to Login', new_user_session_path, class: 'btn btn-secondary'
+                = f.submit 'Register', class: 'btn btn-primary rounded-pill'
+                = link_to 'Back to Login', backtologin_path, class: 'btn btn-secondary rounded-pill'

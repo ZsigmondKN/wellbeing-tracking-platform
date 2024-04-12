@@ -2,17 +2,19 @@
   .container.mt-5
     .row.justify-content-center
       .col-md-6
-        .card
-          .card-header
+        .card.shadow-lg.p-3.mb-5.bg-white.rounded
+          .card-header.text-center
             %h4 Welcome to HAYT
           .card-body
             = form_for :session, url: login_path do |f|
               .form-group
-                = f.label :email, 'Email'
-                = f.text_field :email, class: 'form-control'
+                = f.label :email
+                = f.text_field :email, class: 'form-control rounded-pill'
+              %br/
               .form-group
-                = f.label :password, 'Password'
-                = f.password_field :password, class: 'form-control'
+                = f.label :password
+                = f.password_field :password, class: 'form-control rounded-pill'
+              %br/
               .form-group
-                = f.submit 'Login', class: 'btn btn-primary'
-                = link_to 'Register', register_path, class: 'btn btn-secondary'
+                = f.submit 'Login', class: 'btn btn-primary btn-block rounded-pill'
+                = link_to 'Register', register_path, class: 'btn btn-secondary btn-block rounded-pill'

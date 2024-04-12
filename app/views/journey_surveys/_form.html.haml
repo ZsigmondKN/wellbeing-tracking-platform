@@ -1,0 +1,19 @@
+-# frozen_string_literal: true
+= simple_form_for(@journey_survey) do |f|
+  
+  .card-body
+    - @journey_survey.attributes.keys.each do |attribute|
+      - unless attribute == 'id' || attribute == 'created_at' || attribute == 'updated_at'
+        .card(style='text-align: center; margin:10px;')
+          .card-header(style="text-transform: capitalize;")
+            %td= attribute
+          .card-body
+            = f.input attribute, 
+                      label: "How would you assess your current #{attribute}?",
+                      collection: { 'As bad as it gets' => 1, 'Could be better' => 2, 'Ok' => 3, 'No real worries' => 4, 'As good as it gets' => 5 },
+                      as: :radio_buttons, wrapper_html: { class: 'mb-3' } 
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', journey_surveys_path, class: 'btn btn-link ms-auto'

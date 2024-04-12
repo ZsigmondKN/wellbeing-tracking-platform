@@ -5,8 +5,15 @@ class SessionsController < ApplicationController
   def create
     user = User.find_by(email: params[:session][:email])
     if user&.authenticate(params[:session][:password])
-
-      redirect_to home_path, notice: "Logged in!"
+      #0 = admin, 1 = manager, 2 = user
+      case user.role
+      when "admin"
+        redirect_to admin_dashboard_path
+      when "manager"
+        redirect_to manager_dashboard_path
+      else
+        redirect_to home_path, notice: "Logged in!"
+      end
     else
       flash.now[:alert] = "Invalid email or password"
       render 'login'

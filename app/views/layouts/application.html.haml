@@ -24,7 +24,10 @@
 
   %body
     - if user_signed_in?
-      = render partial: 'layouts/manager_header'
+      - if current_user.manager?
+        = render partial: 'layouts/manager_header'
+      - else
+        = render partial: 'layouts/user_header'
 
     - else
       = render partial: 'layouts/visitor_header'
