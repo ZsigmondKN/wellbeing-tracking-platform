@@ -21,6 +21,6 @@ companies = [
 
 # Iterate over the array and create a new record for each hash
 companies.each do |company|
-  ClientsList.create(company)
+  Client.create(company)
   p
 end

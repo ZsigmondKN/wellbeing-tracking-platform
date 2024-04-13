@@ -1,0 +1,9 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header New Category
+      = simple_form_for(@client) do |f|
+        .card-body
+          = f.input :company_name
+        .card-footer.d-flex
+          = f.button :submit, class: 'btn btn-primary'

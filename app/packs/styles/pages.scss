@@ -21,11 +21,14 @@
 .page-button {
   background-color: $background-color-light;
   border: none;
-  font-size: 2vh;
   border-radius: 5px;
   padding: 0.2vh;
   width: 100%;
   border: 2px solid $background-color-dark;
+  
+  @media (orientation: portrait) {
+    font-size: 1.7vh;
+  }
 }
 
 .page-button:hover {

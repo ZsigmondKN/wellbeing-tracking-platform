@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   resources :manager_dashboard, only: [:index]
   resources :admin_dashboard, only: [:index]
 
-  resources :admin_clients
+  resources :clients
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
   resources :privacy_policy

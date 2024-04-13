@@ -1,31 +1,30 @@
-class AdminClientsController < ApplicationController
-  before_action :set_clients_list, only: %i[ edit update destroy ]
+class ClientsController < ApplicationController
+  before_action :set_clients, only: %i[ edit update destroy ]
 
   def index
-    @clients = ClientsList.all
+    @clients = Client.all
   end
-
 
   def show
   end
 
   def new
-    @client = ClientsList.new
+    @client = Client.new
   end
 
   def edit
   end
       
-  # def create
-  #   category_params = params.require(:category).permit(:code, :name)
-  #   @category = Category.new(category_params)
+  def create
+    client_params = params.require(:client).permit(:company_name)
+    @client = Client.new(client_params)
   
-  #   if @category.save
-  #     redirect_to new_category_path, notice: 'Category was created.'
-  #   else
-  #     render :new
-  #   end
-  # end
+    if @client.save
+      redirect_to new_client_path, notice: 'Client was created.'
+    else
+      render :new
+    end
+  end
 
   # def update
   #   if @category.update(category_params)
@@ -40,10 +39,9 @@ class AdminClientsController < ApplicationController
   #   redirect_to categories_url, notice: "Product was successfully destroyed.", status: :see_other
   # end
 
-
   private
     # Use callbacks to share common setup or constraints between actions.
-    def set_clients_list
-      @client = ClientsList.find(params[:id])
+    def set_clients
+      @client = Client.find(params[:id])
     end
 end
