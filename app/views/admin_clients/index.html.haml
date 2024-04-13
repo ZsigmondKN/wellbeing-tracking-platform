@@ -3,7 +3,8 @@
 
 %div.page-description
   Total number of clients: #{@clients.count}
-  %button.btn.page-button Add New Client
+  %div.page-button-box
+    = button_to 'Add New Client', new_admin_client_path, method: :get, class: 'button page-button'
 
 .admin-scrollable-table
   %table
@@ -20,6 +21,6 @@
           %td= client[:company_name]
           %td
           %td
-            %button.page-button View
+            = button_to 'View', '/', class: 'button page-button'
           %td
-            %button.page-button Manage
+            = button_to 'Manage', '/', class: 'button page-button'

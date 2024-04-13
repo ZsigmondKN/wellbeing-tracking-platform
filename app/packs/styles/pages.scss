@@ -1,27 +1,40 @@
 @import 'colors';
 
 .page-header {
+  padding: 5px;
   font-size: 4vh;
 }
 
 .page-description {
   display: flex;
   font-size: 2.5vh;
+  padding-left: 5px;
   padding-bottom: 10px;
   justify-content: space-between;
+}
+
+.page-button-box {
+  max-width: 50vw;
+  width: 100%;
 }
 
 .page-button {
   background-color: $background-color-light;
   border: none;
+  font-size: 2vh;
   border-radius: 5px;
   padding: 0.2vh;
-  max-width: 50vw;
   width: 100%;
   border: 2px solid $background-color-dark;
 }
 
+.page-button:hover {
+  background-color: $background-color-mild;
+  border: 2px solid $background-color-dark;
+}
+
 .admin-scrollable-table {
+  background-color: $background-color-lighter;
   overflow-y: auto;
   height: 60vh;
   border: 10px solid $background-color-lightest;
