@@ -27,13 +27,13 @@ class ClientsController < ApplicationController
     end
   end
 
-  # def update
-  #   if @category.update(category_params)
-  #     redirect_to category_path, notice: "Category was successfully updated.", status: :see_other
-  #   else
-  #     render :edit, status: :unprocessable_entity
-  #   end
-  # end
+  def update
+    if @client.update(client_params)
+      redirect_to client_path, notice: "Client was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
 
   # def destroy
   #   @category.destroy
@@ -45,4 +45,9 @@ class ClientsController < ApplicationController
     def set_clients
       @client = Client.find(params[:id])
     end
+
+    # Only allow a list of trusted parameters through.
+    def client_params
+      params.require(:client).permit(:company_name)
+    end  
 end

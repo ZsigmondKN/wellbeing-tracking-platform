@@ -1,1 +1,5 @@
-testing
+= simple_form_for(@client) do |f|
+  .card-body
+    = f.input :company_name
+  .card-footer.d-flex
+    = f.button :submit, class: 'btn btn-primary'
