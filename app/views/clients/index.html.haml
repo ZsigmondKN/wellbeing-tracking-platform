@@ -21,6 +21,6 @@
           %td= client[:company_name]
           %td
           %td
-            = button_to 'View', '/', class: 'button page-button'
+            = button_to 'View', client_path(client), method: :get, class: 'button page-button'
           %td
             = button_to 'Manage', '/', class: 'button page-button'

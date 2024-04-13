@@ -7,16 +7,7 @@ User.where(email:'test@sheffield.ac.uk').first_or_create(password:'testtest', pa
 companies = [
   {company_name: "Company A"},
   {company_name: "Company B"},
-  {company_name: "Company C"},
-  {company_name: "Company D"},
-  {company_name: "Company E"},
-  {company_name: "Company F"},
-  {company_name: "Company G"},
-  {company_name: "Company H"},
-  {company_name: "Company I"},
-  {company_name: "Company J"},
-  {company_name: "Company K"},
-  {company_name: "Company L"}
+  {company_name: "Company C"}
 ]
 
 # Iterate over the array and create a new record for each hash

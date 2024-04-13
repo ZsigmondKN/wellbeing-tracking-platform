@@ -6,6 +6,7 @@ class ClientsController < ApplicationController
   end
 
   def show
+    @client = Client.find(params[:id])
   end
 
   def new
@@ -20,7 +21,7 @@ class ClientsController < ApplicationController
     @client = Client.new(client_params)
   
     if @client.save
-      redirect_to new_client_path, notice: 'Client was created.'
+      redirect_to @client, notice: 'Client was created.'
     else
       render :new
     end
