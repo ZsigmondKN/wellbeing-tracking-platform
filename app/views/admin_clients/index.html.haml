@@ -1,21 +1,25 @@
-%h1 Clients Page
+%div.page-header
+  Clients Page
 
-%button.btn.btn-primary Add New Client
+%div.page-description
+  Total number of clients: #{@clients.count}
+  %button.btn.page-button Add New Client
 
-%table.table.table-striped
-  %thead
-    %tr
-      %th Company Name
-      %th Amount of Employees
-      %th View Client
-      %th Manage Client
-
-  %tbody
-    - @clients.each do |client|
+.admin-scrollable-table
+  %table
+    %thead
       %tr
-        %td= client[:company_name]
-        %td
-        %td
-          %button.btn.btn-primary View
-        %td
-          %button.btn.btn-primary Manage
+        %th Company Name
+        %th Amount of Employees
+        %th View Client
+        %th Manage Client
+
+    %tbody
+      - @clients.each do |client|
+        %tr
+          %td= client[:company_name]
+          %td
+          %td
+            %button.page-button View
+          %td
+            %button.page-button Manage

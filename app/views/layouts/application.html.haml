@@ -29,7 +29,7 @@
       - if current_user.manager?
         = render partial: 'layouts/manager_header'
       - else
-        = render partial: 'layouts/employee_header'
+        = render partial: 'layouts/admin_header'
     - else
       = render partial: 'layouts/visitor_header'
 
