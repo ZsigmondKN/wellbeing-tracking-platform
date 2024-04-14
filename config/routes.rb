@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
-  devise_for :users, path: '', path_names: { sign_in: 'login', sign_up: 'register' }
+  get 'password_reset/new'
+  resources :password_reset, only: [:new, :create]
 
+  devise_for :users, path: '', path_names: { sign_in: 'login', sign_up: 'register' }
 
   get 'backtologin', to: 'sessions#login'
   post 'login', to: 'sessions#create'

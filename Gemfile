@@ -80,6 +80,9 @@ group :development do
   gem 'brakeman'
   gem 'bundler-audit'
 
+  gem 'aws-sdk-rails'
+
+
   gem 'capistrano'
   gem 'capistrano-rails', require: false
   gem 'capistrano-bundler', require: false

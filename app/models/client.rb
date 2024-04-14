@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: client
+# Table name: clients
 #
 #  id           :bigint           not null, primary key
 #  company_name :string
