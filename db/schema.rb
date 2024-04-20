@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_04_13_055715) do
+ActiveRecord::Schema[7.0].define(version: 2024_04_20_202907) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -45,14 +45,8 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_13_055715) do
     t.integer "exercise"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "journeys", force: :cascade do |t|
-    t.string "jType"
-    t.text "question"
-    t.integer "answer"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.index ["user_id"], name: "index_journey_surveys_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -103,4 +97,5 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_13_055715) do
     t.index ["useful"], name: "index_wellbeing_surveys_on_useful"
   end
 
+  add_foreign_key "journey_surveys", "users"
 end
