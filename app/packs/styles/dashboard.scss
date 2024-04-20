@@ -58,8 +58,13 @@
   border-radius: 7px;
   padding: calc(5px + 0.5vh);
   width: 100%;
-  border: 2px solid $background-color-dark;
+  border: 2px solid $background-color-darker;
   justify-content: flex-end;
+}
+
+.dashboard-button:hover {
+  background-color: $background-color-dark;
+  border: 2px solid $background-color-darkest;
 }
 
 @media (max-width: 1200px) {
@@ -83,7 +88,6 @@
   
   @media (orientation: portrait) {
     .dashboard-description {
-      // font-size: 4vw;
       font-size: 1.6vh;
     }
   }

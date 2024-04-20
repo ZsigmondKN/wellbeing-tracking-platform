@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
-  devise_for :users, path: '', path_names: { sign_in: 'login', sign_up: 'register' }
+  get 'password_reset/new'
+  resources :password_reset, only: [:new, :create]
 
+  devise_for :users, path: '', path_names: { sign_in: 'login', sign_up: 'register' }
 
   get 'backtologin', to: 'sessions#login'
   post 'login', to: 'sessions#create'
@@ -10,11 +12,14 @@ Rails.application.routes.draw do
 
   get '/home', to: 'pages#home'
 
-  get 'admin_dashboard', to: 'admin_clients#index'
+  get 'employee_dashboard', to: 'employee_dashboard#index'
   get 'manager_dashboard', to: 'manager_dashboard#index'
-
+  get 'admin_dashboard', to: 'admin_dashboard#index'
+  resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
-  resources :admin_clients
+  resources :admin_dashboard, only: [:index]
+
+  resources :clients
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
   resources :privacy_policy

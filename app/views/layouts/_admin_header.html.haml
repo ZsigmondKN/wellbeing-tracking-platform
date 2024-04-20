@@ -12,20 +12,16 @@
           Home
       %nav.navbar-nav
         = link_to '/wellbeing_surveys', class: 'active nav-link' do
-          %i.bi-clipboard2-data
-          Wellbeing Survey
+          %i.bi-clipboard-minus
+          Survey Questions
       %nav.navbar-nav
-        = link_to '/journey_surveys', class: 'active nav-link' do
-          %i.bi-pie-chart-fill
-          Journey Survey
-      %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-calendar4-event
-          Survey Calendar
+        = link_to '/admin_clients', class: 'active nav-link' do
+          %i.bi-buildings-fill
+          Clients
       %nav.navbar-nav
         = link_to '/', class: 'active nav-link' do
-          %i.bi-arrow-down-up
-          Summary Results
+          %i.bi-pie-chart
+          Statistics
       %nav.navbar-nav
         = link_to '/account', class: 'active nav-link' do
           %i.bi-person-circle

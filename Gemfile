@@ -72,11 +72,16 @@ gem 'sanitize_email'
 gem 'sentry-ruby'
 gem 'sentry-rails'
 
+gem 'rails-controller-testing'
+
 group :development do
   gem 'letter_opener'
   gem 'annotate'
   gem 'brakeman'
   gem 'bundler-audit'
+
+  gem 'aws-sdk-rails'
+
 
   gem 'capistrano'
   gem 'capistrano-rails', require: false

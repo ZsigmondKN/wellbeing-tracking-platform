@@ -15,4 +15,11 @@ require 'rails_helper'
 
 RSpec.describe User, type: :model do
   pending "add some examples to (or delete) #{__FILE__}"
+
+  describe 'role' do
+    it 'is set to :user by default' do
+      user = User.new
+      expect(user.role).to eq ('user')
+    end
+  end
 end

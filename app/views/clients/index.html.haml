@@ -1,0 +1,26 @@
+%div.page-header
+  Clients Page
+
+%div.page-description
+  Total number of clients: #{@clients.count}
+  %div.page-button-box
+    = button_to 'Add New Client', new_client_path, method: :get, class: 'button page-button'
+
+.admin-scrollable-table
+  %table
+    %thead
+      %tr
+        %th Company Name
+        %th Amount of Employees
+        %th View Client
+        %th Manage Client
+
+    %tbody
+      - @clients.each do |client|
+        %tr
+          %td= client[:company_name]
+          %td
+          %td
+            = button_to 'View', client_path(client), method: :get, class: 'button page-button'
+          %td
+            = button_to 'Manage', edit_client_path(client), method: :get, class: 'button page-button'

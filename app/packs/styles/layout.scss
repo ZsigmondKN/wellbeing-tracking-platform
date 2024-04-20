@@ -43,6 +43,18 @@ body {
   font-size: calc(2px + 2vh);
 }
 
+@media (orientation: landscape) {
+  .nav-link {
+    font-size: calc(2px + 2vh);
+  }
+}
+
+@media (orientation: portrait) {
+  .nav-link {
+    font-size: calc(2px + 1vh);
+  }
+}
+
 .nav-right {
   padding-right: 10px;
 }

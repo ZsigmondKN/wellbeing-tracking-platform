@@ -1,0 +1,107 @@
+@import 'colors';
+
+.page-header {
+  padding: 5px;
+  font-size: 4vh;
+}
+
+.page-description {
+  display: flex;
+  font-size: 2.5vh;
+  padding-left: 5px;
+  padding-bottom: 10px;
+  justify-content: space-between;
+}
+
+.page-button-box {
+  max-width: 50vw;
+  width: 100%;
+}
+
+.page-button {
+  background-color: $background-color-light;
+  border: none;
+  border-radius: 5px;
+  padding: 0.2vh;
+  width: 100%;
+  border: 2px solid $background-color-dark;
+  
+  @media (orientation: portrait) {
+    font-size: 1.7vh;
+  }
+}
+
+.page-button:hover {
+  background-color: $background-color-mild;
+  border: 2px solid $background-color-dark;
+}
+
+.admin-scrollable-table {
+  background-color: $background-color-lighter;
+  overflow-y: auto;
+  height: 60vh;
+  border: 10px solid $background-color-lightest;
+  border-radius: 5px;
+
+  table {
+    width: 100%;
+
+    th, td {
+      width: 25%;
+    }
+    
+    @media (orientation: landscape) {
+      font-size: 2.5vh;
+    }
+    
+    @media (orientation: portrait) {
+      font-size: 1.7vh;
+    }
+  }
+
+  thead {
+    background-color: $background-color-light-green;
+
+    th {
+      padding: 10px;
+      border: 1px solid $background-color-dark;
+    }
+  }
+
+  tbody {
+    td {
+      padding: 10px;
+      border: 1px solid $background-color-mild;
+    }
+
+    tr:nth-child(even) {
+      background-color: $background-color-lightest-green;
+    }
+
+    tr:nth-child(odd) {
+      background-color: $background-color-lighter;
+    }
+  }
+}
+
+.important-section {
+  background-color: #ef7c8e ; /* Light red for urgency */
+  border: 2px solid #dc3545; /* Darker red border */
+  padding: 20px;
+  border-radius: 5px;  /* Slightly rounded corners */
+  margin-bottom: 20px; /* Spacing from other elements */
+  text-align: center;
+  margin:10px;
+}
+
+/* Style for the important section's heading */
+.important-section h2 {
+  color: #eeced3; /* Dark red for the title */
+  font-weight: bold; 
+  margin-bottom: 10px; /* Spacing between heading and list */
+  text-shadow: 
+    -1px -1px 0 #070707,  
+    1px -1px 0 #070707,
+    -1px 1px 0 #070707,
+     1px 1px 0 #070707;
+}

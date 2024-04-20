@@ -73,8 +73,17 @@ Rails.application.configure do
 
   # Preview email in the browser instead of sending it
   config.action_mailer.default_url_options = { host: "localhost:3000" }
-  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.delivery_method = :smtp
+  # config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
+  config.action_mailer.smtp_settings = {
+    address: 'email-smtp.eu-west-2.amazonaws.com',
+    port: 587,
+    domain: 'kayleaa01@gmail.com',
+    user_name: 'AKIAZI2LFFE5YWVWC37A',
+    password: 'BOeOPtEV4/3aVXAODz4fX4Z/zSZYHX7zxQBUa+Dya/3e',
+    authentication: 'plain',
+    enable_starttls_auto: true }
 
   # Make sure we know about it if params haven't been whitelisted
   config.action_controller.action_on_unpermitted_parameters = :raise
