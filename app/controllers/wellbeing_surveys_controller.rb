@@ -1,4 +1,6 @@
 class WellbeingSurveysController < ApplicationController
+    
+    before_action :authenticate_user!
 
     # GET /wellbeing_surveys
     def new
@@ -13,6 +15,7 @@ class WellbeingSurveysController < ApplicationController
     # POST /wellbeing_surveys
     def create
         @wellbeing_survey = WellbeingSurvey.new(wellbeing_survey_params)
+        @wellbeing_survey.user_id = current_user.id
         if @wellbeing_survey.save
             redirect_to root_path, notice: "Wellbeing Survey was successfully saved."
         else

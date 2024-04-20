@@ -1,5 +1,6 @@
 
 = form_for @wellbeing_survey do |f|
+  = f.hidden_field :user_id, value: current_user.id
   %div
     %h2 Please tick the box that best describes your experience
     %br
