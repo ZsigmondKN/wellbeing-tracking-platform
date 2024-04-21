@@ -27,14 +27,19 @@
 #
 class WellbeingSurvey < ApplicationRecord
 
+    validates :optimism, presence: true
     validates :optimism, inclusion: { in: 1..5 }
+    validates :useful, presence: true
     validates :useful, inclusion: { in: 1..5 }
+    validates :relaxed, presence: true
     validates :relaxed, inclusion: { in: 1..5 }
+    validates :problems, presence: true
     validates :problems, inclusion: { in: 1..5 }
+    validates :thinking, presence: true
     validates :thinking, inclusion: { in: 1..5 }
+    validates :closeness, presence: true
     validates :closeness, inclusion: { in: 1..5 }
+    validates :decisiveness, presence: true
     validates :decisiveness, inclusion: { in: 1..5 }
 
-    validates_presence_of :optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness
-    
-  end
+end
