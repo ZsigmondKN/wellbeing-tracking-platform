@@ -9,7 +9,7 @@ class WellbeingSurveysController < ApplicationController
 
     # GET /wellbeing_surveys
     def index
-        redirect_to new_wellbeing_survey_path
+        @user_surveys = current_user.wellbeing_surveys
     end
 
     # POST /wellbeing_surveys
