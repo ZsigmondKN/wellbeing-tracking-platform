@@ -1,5 +1,6 @@
 class JourneySurveysController < ApplicationController
   before_action :set_journey_survey, only: %i[ show edit update destroy ]
+  before_action :set_journey_surveys, only: [:new]
 
   def admin
     @journey_surveys = JourneySurvey.column_names
@@ -57,6 +58,10 @@ class JourneySurveysController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_journey_survey
       @journey_survey = JourneySurvey.find(params[:id])
+    end
+
+    def set_journey_surveys
+      @journey_surveys = JourneySurvey.column_names
     end
 
     # Only allow a list of trusted parameters through.

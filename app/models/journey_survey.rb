@@ -24,4 +24,5 @@
 #
 class JourneySurvey < ApplicationRecord
     belongs_to :user, optional: true
+    validates :confidence, presence: true
 end
