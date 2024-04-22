@@ -17,16 +17,16 @@ class ClientsController < ApplicationController
   end
       
   def create
-    client_params = params.require(:client).permit(:company_name)
     @client = Client.new(client_params)
   
-    if @client.save
+    if @client.valid?
+      @client.save
       redirect_to @client, notice: 'Client was created.'
     else
       render :new
     end
   end
-
+  
   def update
     if @client.update(client_params)
       redirect_to client_path, notice: "Client was successfully updated.", status: :see_other

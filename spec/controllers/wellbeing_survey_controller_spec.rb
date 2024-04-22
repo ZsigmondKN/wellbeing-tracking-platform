@@ -5,6 +5,13 @@ RSpec.describe WellbeingSurveysController, type: :controller do
     { optimism: 3, useful: 3, relaxed: 3, problems: 3, thinking: 3, closeness: 3, decisiveness: 3 }
   end
 
+  describe 'GET #index' do
+    it 'redirects to new wellbeing survey path' do
+      get :index
+      expect(response).to redirect_to(new_wellbeing_survey_path)
+    end
+  end
+
   describe "GET #new" do
     it "assigns a new wellbeing_survey as @wellbeing_survey" do
       get :new
