@@ -12,7 +12,7 @@ class SessionsController < ApplicationController
       when "manager"
         redirect_to manager_dashboard_path
       else
-        redirect_to home_path, notice: "Logged in!"
+        redirect_to employee_dashboard_path, notice: "Logged in!"
       end
     else
       flash.now[:alert] = "Invalid email or password"
