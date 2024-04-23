@@ -27,6 +27,6 @@ class WellbeingSurveysController < ApplicationController
 
     # Required params
     def wellbeing_survey_params
-        params.require(:wellbeing_survey).permit(:optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
+        params.require(:wellbeing_survey).permit(:user_id, :optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
     end
 end
