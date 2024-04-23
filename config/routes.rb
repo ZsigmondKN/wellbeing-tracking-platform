@@ -32,6 +32,7 @@ Rails.application.routes.draw do
   resources :users, only: [:new, :create]
   resources :wellbeing_surveys, only: [:new, :create, :index]
   get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
+  resources :survey_history, only: [:index]
 
   root "pages#home"
 end

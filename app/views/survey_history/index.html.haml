@@ -1,0 +1,34 @@
+-# Journey part of the questions
+
+%head
+  %title HAYT Home
+  %meta{ charset: 'utf-8' }
+  %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }
+
+%body
+  %section.what
+    .content-wrapper
+      = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+      %div
+        %h2.tracking-in-expand Survey History
+        %ul.tracking-in-expand
+          %li How Are You Today?
+
+  .card
+    .card-header(style='text-align: center;')
+      %h3 Surveys Taken 
+
+    %table.table
+      %thead
+        %tr
+          %th Date Answered
+          %th Type (Wellbeing or Journey)
+      %tbody
+        - @journey_surveys.each do |journey_survey|
+          %tr
+            %td= journey_survey.created_at
+            %td
+              .btn-toolbar.float-end
+                = link_to 'Show', "/survey_history", class: 'btn btn-outline-secondary btn-sm'
+
+%footer
