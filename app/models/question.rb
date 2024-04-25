@@ -19,7 +19,7 @@
 #  fk_rails_...  (profile_question_id => profile_questions.id)
 #
 class Question < ApplicationRecord
-  belongs_to :profile_question, dependent: :destroy
+  belongs_to :profile_question, dependent: :destroy, optional: true
 
   enum topic: { Domestic_Violence: 0, Caring_Responsibility: 1, Health_Wellbeing_Disability: 2, Finance_and_Debt: 3, Lifestyle: 4, Internet_ccess: 5 }
 end
