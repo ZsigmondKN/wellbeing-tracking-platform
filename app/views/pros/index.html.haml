@@ -1,0 +1,26 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Pros
+
+    = link_to 'New Pro', new_pro_path, class: 'btn btn-outline-secondary ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        %th User
+        %th Name
+        %th Description
+        %th Cost
+        %th
+    %tbody
+      - @pros.each do |pro|
+        %tr
+          %td= pro.user
+          %td= pro.name
+          %td= pro.description
+          %td= pro.cost
+          %td
+            .btn-toolbar.float-end
+              = link_to 'Show', pro, class: 'btn btn-outline-secondary btn-sm'
+              = link_to 'Edit', edit_pro_path(pro), class: 'btn btn-outline-secondary ms-1 btn-sm'
+              = link_to 'Destroy', pro, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

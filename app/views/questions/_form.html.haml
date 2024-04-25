@@ -1,13 +1,13 @@
 -# frozen_string_literal: true
-= simple_form_for(@question) do |f|
+= form_with(model: @question, local: true) do |f|
   .card-body
-    = f.association :profile_question, wrapper_html: { class: 'mb-3' }
+    -# = f.association :profile_question, wrapper_html: { class: 'mb-3' }
     -# = f.input :answer, wrapper_html: { class: 'mb-3' }
     -# = f.input :topic, wrapper_html: { class: 'mb-3' }
     = f.label :topic, 'Topic'
     %br
     = f.select :topic, Question.topics.keys.map { |type| [type.titleize, type] }, {}, { class: 'text-center form-select', id: 'activity_type' }
-    = f.input :content, wrapper_html: { class: 'mb-3' }
+    = f.text_field :content, wrapper_html: { class: 'mb-3' }
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

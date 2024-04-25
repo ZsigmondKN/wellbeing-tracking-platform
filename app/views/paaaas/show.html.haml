@@ -1,0 +1,18 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Paaaa details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 User:
+          %dd.col-md-9= @paaaa.user
+          %dt.col-md-3 Name:
+          %dd.col-md-9= @paaaa.name
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @paaaa.description
+          %dt.col-md-3 Cost:
+          %dd.col-md-9= @paaaa.cost
+      .card-footer.d-flex
+        = link_to 'Edit', edit_paaaa_path(@paaaa), class: 'btn btn-link'
+        = link_to 'Back', paaaas_path, class: 'btn btn-link ms-auto'
