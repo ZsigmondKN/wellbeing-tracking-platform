@@ -1,18 +1,29 @@
+%section.what
+  .content-wrapper
+    = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+    %div
+      %h2.tracking-in-expand Profile Questions
+      %ul.tracking-in-expand
+        %li These are one off questions that can be part of a users profile
+        %br
+        = link_to 'Ready for submission?', new_profile_question_path, class: 'stbtn', style: 'text-decoration: none;'
 .card
   .card-header.d-flex.align-items-center
     %span Listing Profile Questions
 
-    = link_to 'New Profile question', new_profile_question_path, class: 'btn btn-outline-secondary ms-auto'
-
   %table.table
     %thead
       %tr
+        %th Survey ID
         %th User
+        %th Date Answered
         %th
     %tbody
       - @profile_questions.each do |profile_question|
         %tr
-          %td= profile_question.user
+          %td= profile_question.id
+          %td= current_user.id
+          %td= profile_question.created_at
           %td
             .btn-toolbar.float-end
               = link_to 'Show', profile_question, class: 'btn btn-outline-secondary btn-sm'

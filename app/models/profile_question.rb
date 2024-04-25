@@ -2,10 +2,27 @@
 #
 # Table name: profile_questions
 #
-#  id         :bigint           not null, primary key
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  user_id    :bigint           not null
+#  id                    :bigint           not null, primary key
+#  alcohol               :integer
+#  care_respon_value     :integer
+#  debt_issues           :integer
+#  disability_type       :string
+#  drugs                 :integer
+#  exercises             :integer
+#  has_care_respon       :integer
+#  has_disability        :integer
+#  has_dv                :integer
+#  health_support_needed :string
+#  improvement           :string
+#  internet              :integer
+#  manage_finances       :integer
+#  negative_impact       :integer
+#  neurodiversity        :string
+#  smokes                :integer
+#  work_stress           :integer
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  user_id               :bigint           not null
 #
 # Indexes
 #
@@ -16,5 +33,4 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class ProfileQuestion < ApplicationRecord
-  belongs_to :user, optional: true
 end

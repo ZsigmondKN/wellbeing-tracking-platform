@@ -21,7 +21,7 @@ class ProfileQuestionsController < ApplicationController
 
   # POST /profile_questions
   def create
-    @profile_question = ProfileQuestion.new(profile_question_params)
+    @profile_question = current_user.profile_questions.new(profile_question_params)
 
     if @profile_question.save
       redirect_to @profile_question, notice: "Profile question was successfully created."
@@ -53,6 +53,6 @@ class ProfileQuestionsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def profile_question_params
-      params.require(:profile_question).permit(:user_id)
+      params.require(:profile_question).permit(:has_care_respon, :care_respon_value, :has_dv, :has_disability, :neurodiversity, :disability_type, :health_support_needed, :work_stress, :negative_impact, :improvement, :manage_finances, :debt_issues, :smokes, :exercises, :alcohol, :drugs, :internet)
     end
 end
