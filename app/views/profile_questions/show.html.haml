@@ -1,0 +1,12 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Profile Question details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 User:
+          %dd.col-md-9= @profile_question.user
+      .card-footer.d-flex
+        = link_to 'Edit', edit_profile_question_path(@profile_question), class: 'btn btn-link'
+        = link_to 'Back', profile_questions_path, class: 'btn btn-link ms-auto'

@@ -1,0 +1,9 @@
+-# frozen_string_literal: true
+= simple_form_for(@profile_question) do |f|
+  .card-body
+    = f.association :user, wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', profile_questions_path, class: 'btn btn-link ms-auto'

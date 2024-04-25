@@ -1,0 +1,26 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Questions
+
+    = link_to 'New Question', new_question_path, class: 'btn btn-outline-secondary ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        -# %th Profile question
+        -# %th Answer
+        %th Topic
+        %th Content
+        %th
+    %tbody
+      - @questions.each do |question|
+        %tr
+          -# -# %td= question.profile_question
+          -# %td= question.answer
+          %td= question.topic
+          %td= question.content
+          %td
+            .btn-toolbar.float-end
+              = link_to 'Show', question, class: 'btn btn-outline-secondary btn-sm'
+              = link_to 'Edit', edit_question_path(question), class: 'btn btn-outline-secondary ms-1 btn-sm'
+              = link_to 'Destroy', question, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
