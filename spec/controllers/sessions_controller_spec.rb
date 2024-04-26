@@ -21,7 +21,7 @@ RSpec.describe SessionsController, type: :controller do
 
       it "redirects to the home path when the user is a regular user" do
         post :create, params: { session: { email: user.email, password: user.password } }
-        expect(response).to redirect_to(home_path)
+        expect(response).to redirect_to(employee_dashboard_path)
       end
     end
 

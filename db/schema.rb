@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_04_20_202907) do
+ActiveRecord::Schema[7.0].define(version: 2024_04_25_225956) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -47,6 +47,30 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_20_202907) do
     t.datetime "updated_at", null: false
     t.integer "user_id"
     t.index ["user_id"], name: "index_journey_surveys_on_user_id"
+  end
+
+  create_table "profile_questions", force: :cascade do |t|
+    t.integer "has_care_respon"
+    t.integer "care_respon_value"
+    t.integer "has_dv"
+    t.integer "has_disability"
+    t.string "neurodiversity"
+    t.string "disability_type"
+    t.string "health_support_needed"
+    t.integer "work_stress"
+    t.integer "negative_impact"
+    t.string "improvement"
+    t.integer "manage_finances"
+    t.integer "debt_issues"
+    t.integer "smokes"
+    t.integer "exercises"
+    t.integer "alcohol"
+    t.integer "drugs"
+    t.integer "internet"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_profile_questions_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -98,4 +122,5 @@ ActiveRecord::Schema[7.0].define(version: 2024_04_20_202907) do
   end
 
   add_foreign_key "journey_surveys", "users"
+  add_foreign_key "profile_questions", "users"
 end

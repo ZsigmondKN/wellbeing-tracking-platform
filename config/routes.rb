@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :profile_questions
   get 'password_reset/new'
   resources :password_reset, only: [:new, :create]
 
