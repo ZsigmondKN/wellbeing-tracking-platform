@@ -35,5 +35,7 @@ Rails.application.routes.draw do
   get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
   resources :survey_history, only: [:index]
 
+  get '/view_wellbeing_surveys', to: 'wellbeing_surveys#index'
+
   root "pages#home"
 end

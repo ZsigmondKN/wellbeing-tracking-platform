@@ -9,7 +9,7 @@ class WellbeingSurveysController < ApplicationController
 
     # GET /wellbeing_surveys
     def index
-        redirect_to new_wellbeing_survey_path
+        @user_surveys = current_user.wellbeing_surveys
     end
     
 
@@ -28,6 +28,6 @@ class WellbeingSurveysController < ApplicationController
 
     # Required params
     def wellbeing_survey_params
-        params.require(:wellbeing_survey).permit(:optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
+        params.require(:wellbeing_survey).permit(:user_id, :optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
     end
 end
