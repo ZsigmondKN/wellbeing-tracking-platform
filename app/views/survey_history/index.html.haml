@@ -1,4 +1,4 @@
--# Journey part of the questions
+-# Survey History View
 
 %head
   %title HAYT Home
@@ -12,23 +12,76 @@
       %div
         %h2.tracking-in-expand Survey History
         %ul.tracking-in-expand
-          %li How Are You Today?
+          %li List of all type of surveys taken by your employees
+          %li All surveys are anonymous
+          %br 
+          = link_to 'Notify your employees for new survey', "/survey_history", class: 'stbtn', style: 'text-decoration: none;', data: {bs_toggle: "modal", bs_target: "#popup-modal"}
 
-  .card
+  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#wellbeing-table' }, aria: { controls: 'wellbeing-table', expanded: 'false' } }
+    Wellbeing Survey [#{@wellbeings.size}]
+  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#journey-table' }, aria: { controls: 'journey-table', expanded: 'false' } }
+    Journey Survey [#{@journey_surveys.size}]
+  
+  %button.btn.btn-outline-secondary.disabled
+    Profile Questions Completed: #{@profiles.size}/#{@users.size}
+
+
+  .card(style='margin-top: 5px;')
     .card-header(style='text-align: center;')
-      %h3 Surveys Taken 
+      %h3 Surveys taken by your employees 
 
-    %table.table
-      %thead
-        %tr
-          %th Date Answered
-          %th Type (Wellbeing or Journey)
-      %tbody
-        - @journey_surveys.each do |journey_survey|
-          %tr
-            %td= journey_survey.created_at
-            %td
-              .btn-toolbar.float-end
-                = link_to 'Show', "/survey_history", class: 'btn btn-outline-secondary btn-sm'
-
+    #wellbeing-table.collapse
+      -if !@wellbeings.empty?
+        %table.table(style='text-align: center;')
+          %thead
+            %tr
+              %th Number
+              %th.sortable{:data-sort => :created_at} Date Answered
+              %th.sortable.float-end Type (Wellbeing)
+          %tbody
+            - @wellbeings.each do |wellbeing, index|
+              %tr
+                %td= index + 1
+                %td= wellbeing.created_at
+                %td
+                  .btn-toolbar.float-end
+                    = link_to 'Wellbeing', "/wellbeing_surveys", class: 'btn btn-outline-secondary btn-sm'
+      - else 
+        %table.table
+          %thead
+            %tr 
+              %th Nobody has taken any wellbeing survey yet.
+        
+    #journey-table.collapse
+      -if !@journey_surveys.empty?
+        %table.table
+          %thead
+            %tr
+              %th Number
+              %th.sortable{:data-sort => :created_at} Date Answered
+              %th.float-end Type
+          %tbody
+            - @journey_surveys.each_with_index do |journey_survey, index|
+              %tr
+                %td= index + 1
+                %td= journey_survey.created_at
+                %td
+                  .btn-toolbar.float-end
+                    = link_to 'Journey', "/journey_surveys", class: 'btn btn-outline-secondary btn-sm'
+      - else 
+        %table.table
+          %thead
+            %tr 
+              %th Nobody has taken any journey survey yet.
+    
+  #popup-modal.modal.fade
+    .modal-dialog
+      .modal-content
+        .modal-header
+          %h5.modal-title Request New Survey Submission
+          %button.btn-close{type: "button", data: {bs_dismiss: 'modal'}, aria: { label: "Close" }} 
+        .modal-body
+          %p Go to 'Request new survey' Page to Notify and Create new Request
+        .modal-footer
+          %button.btn.btn-secondary{type: "button", data: {bs_dismiss: 'modal'}} Close
 %footer
