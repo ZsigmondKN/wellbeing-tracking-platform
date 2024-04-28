@@ -32,14 +32,14 @@
 
     #wellbeing-table.collapse
       -if !@wellbeings.empty?
-        %table.table(style='text-align: center;')
+        %table.table
           %thead
             %tr
               %th Number
               %th.sortable{:data-sort => :created_at} Date Answered
-              %th.sortable.float-end Type (Wellbeing)
+              %th.sortable.float-end Type
           %tbody
-            - @wellbeings.each do |wellbeing, index|
+            - @wellbeings.each_with_index do |wellbeing, index|
               %tr
                 %td= index + 1
                 %td= wellbeing.created_at
