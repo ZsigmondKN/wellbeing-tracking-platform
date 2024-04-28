@@ -11,6 +11,7 @@ class WellbeingSurveysController < ApplicationController
     def index
         redirect_to new_wellbeing_survey_path
     end
+    
 
     # POST /wellbeing_surveys
     def create
