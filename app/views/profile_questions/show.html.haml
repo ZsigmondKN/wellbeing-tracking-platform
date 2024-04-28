@@ -1,0 +1,44 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Profile Question details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Has care respon:
+          %dd.col-md-9= @profile_question.has_care_respon
+          %dt.col-md-3 Care respon value:
+          %dd.col-md-9= @profile_question.care_respon_value
+          %dt.col-md-3 Has dv:
+          %dd.col-md-9= @profile_question.has_dv
+          %dt.col-md-3 Has disability:
+          %dd.col-md-9= @profile_question.has_disability
+          %dt.col-md-3 Neurodiversity:
+          %dd.col-md-9= @profile_question.neurodiversity
+          %dt.col-md-3 Disability type:
+          %dd.col-md-9= @profile_question.disability_type
+          %dt.col-md-3 Health support needed:
+          %dd.col-md-9= @profile_question.health_support_needed
+          %dt.col-md-3 Work stress:
+          %dd.col-md-9= @profile_question.work_stress
+          %dt.col-md-3 Negative impact:
+          %dd.col-md-9= @profile_question.negative_impact
+          %dt.col-md-3 Improvement:
+          %dd.col-md-9= @profile_question.improvement
+          %dt.col-md-3 Manage finances:
+          %dd.col-md-9= @profile_question.manage_finances
+          %dt.col-md-3 Debt issues:
+          %dd.col-md-9= @profile_question.debt_issues
+          %dt.col-md-3 Smokes:
+          %dd.col-md-9= @profile_question.smokes
+          %dt.col-md-3 Exercises:
+          %dd.col-md-9= @profile_question.exercises
+          %dt.col-md-3 Alcohol:
+          %dd.col-md-9= @profile_question.alcohol
+          %dt.col-md-3 Drugs:
+          %dd.col-md-9= @profile_question.drugs
+          %dt.col-md-3 Internet:
+          %dd.col-md-9= @profile_question.internet
+      .card-footer.d-flex
+        = link_to 'Edit', edit_profile_question_path(@profile_question), class: 'btn btn-link'
+        = link_to 'Back', profile_questions_path, class: 'btn btn-link ms-auto'

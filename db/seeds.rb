@@ -1,7 +1,11 @@
 # This file should contain all the record creation needed to seed the database with its default values.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
-User.where(email:'test@sheffield.ac.uk').first_or_create(password:'testtest', password_confirmation:'testtest')
+User.delete_all
+
+User.create!(email: "manager@sheffield.ac.uk", company_code: "1", department: "IT", role: "manager", password: 'manager123', password_confirmation: 'manager123')
+User.create!(email: "admin@sheffield.ac.uk", company_code: "1", department: "admin", role: "admin", password: 'admin123', password_confirmation: 'admin123')
+User.create!(email: "user@sheffield.ac.uk", company_code: "2", department: "HR", role: "user", password: 'user123', password_confirmation: 'user123')
 
 # Array of hashes representing dummy data
 companies = [

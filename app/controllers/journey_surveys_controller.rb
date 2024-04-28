@@ -1,5 +1,6 @@
 class JourneySurveysController < ApplicationController
   before_action :set_journey_survey, only: %i[ show edit update destroy ]
+  before_action :set_journey_surveys, only: [:new]
 
   def admin
     @journey_surveys = JourneySurvey.column_names
@@ -7,7 +8,11 @@ class JourneySurveysController < ApplicationController
   
   # GET /journey_surveys
   def index
-    @journey_surveys = JourneySurvey.all
+    if current_user.admin?
+      @journey_surveys = JourneySurvey.all
+    else
+      @journey_surveys = current_user.journey_surveys
+    end
   end
 
   # GET /journey_surveys/1
@@ -25,7 +30,7 @@ class JourneySurveysController < ApplicationController
 
   # POST /journey_surveys
   def create
-    @journey_survey = JourneySurvey.new(journey_survey_params)
+    @journey_survey = current_user.journey_surveys.build(journey_survey_params)
 
     if @journey_survey.save
       redirect_to @journey_survey, notice: "Journey survey was successfully created."
@@ -55,8 +60,12 @@ class JourneySurveysController < ApplicationController
       @journey_survey = JourneySurvey.find(params[:id])
     end
 
+    def set_journey_surveys
+      @journey_surveys = JourneySurvey.column_names
+    end
+
     # Only allow a list of trusted parameters through.
     def journey_survey_params
-      params.require(:journey_survey).permit(:confidence, :wellbeing, :relationship, :financial, :stress, :alcohol, :exercise)
+      params.require(:journey_survey).permit(:confidence, :wellbeing, :relationship, :financial, :stress, :alcohol, :exercise, :user_id)
     end
 end

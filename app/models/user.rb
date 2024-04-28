@@ -12,6 +12,9 @@
 #  updated_at      :datetime         not null
 #
 class User < ApplicationRecord
+  has_many :journey_surveys
+  has_many :profile_questions, dependent: :destroy
+
 
   has_many :wellbeing_surveys, dependent: :destroy
 

@@ -3,7 +3,7 @@
   
   .card-body
     - @journey_survey.attributes.keys.each do |attribute|
-      - unless attribute == 'id' || attribute == 'created_at' || attribute == 'updated_at'
+      - unless attribute == 'id' || attribute == 'created_at' || attribute == 'updated_at' || attribute == 'user_id'
         .card(style='text-align: center; margin:10px;')
           .card-header(style="text-transform: capitalize;")
             %td= attribute
