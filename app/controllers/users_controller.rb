@@ -21,6 +21,7 @@ class UsersController < ApplicationController
     if @user.update(user_params)
       redirect_to account_path
     else
+      render "account/index" , status: :unprocessable_entity
     end
   end
 
