@@ -1,0 +1,16 @@
+
+%section
+  %h2.center Edit the following details:
+  %div.center
+    = simple_form_for(@current_user) do |f|
+      .form-group
+      = f.label :email, "Email"
+      = f.email_field :email, class: 'form-control'
+      .form-group
+      = f.label :company_code, 'Company Code'
+      = f.text_field :company_code, class: 'form-control'
+      .form-group 
+      = f.label :department, 'Department'
+      = f.text_field :department, class: 'form-control'
+      .form-group
+      = f.submit 'Update', class: 'btn btn-primary'

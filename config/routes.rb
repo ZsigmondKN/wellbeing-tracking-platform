@@ -16,13 +16,16 @@ Rails.application.routes.draw do
   get 'employee_dashboard', to: 'employee_dashboard#index'
   get 'manager_dashboard', to: 'manager_dashboard#index'
   get 'admin_dashboard', to: 'admin_dashboard#index'
+  get 'account', to: 'account#index'
+  get 'account/edit', to: 'account#edit'
+  get 'account/edit/password', to: 'account#change_password'
   resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
   resources :admin_dashboard, only: [:index]
   resources :users
   resources :clients
   resources :contact_us, only: [:index]
-  resources :account, only: [:index]
+  resources :account
   resources :privacy_policy
   resources :journey_surveys do
     collection do

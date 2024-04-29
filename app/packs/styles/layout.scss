@@ -70,4 +70,9 @@ body {
   max-height: 200px;
 }
 
-
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2em;
+}

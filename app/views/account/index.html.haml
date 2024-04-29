@@ -1,33 +1,29 @@
 
-.flex-item.tracking-in-expand
-  %h1
-    #{content_tag(:b, "Account")} 
+
 
 %main
-
-  %button.alert.flex-item
-    Account
-
-  %button.alert.flex-item
-    Change Password
+  %div.content-wrapper
+    .tracking-in-expand.center
+      %h1= "Hello, user at Company #{@current_user.company_code}!"
+    .center
+      %button.alert.flex-item
+        = link_to "Account", '/account', class: 'btn btn-outline-secondary ms-1 btn-lg'
+      
+      %button.alert.flex-item
+        = link_to "Edit Account", 'account/edit', class: 'btn btn-outline-secondary ms-1 btn-lg'
+      
+      %button.alert.flex-item
+        = link_to "Change password", 'account/edit/password', class: 'btn btn-outline-secondary ms-1 btn-lg'
 
   .container.mt-5
     .row.justify-content-center
       .col-md-6
         .card
           .card-header
-            %h4 Edit Account
+            %h4 Your account:
           .card-body
-            = form_for :user, url: registration_path do |f|
-              .form-group
-                = f.label :email, 'Email'
-                = f.email_field :email, class: 'form-control'
-              .form-group
-                = f.label :company_code, 'Company Code'
-                = f.text_field :company_code, class: 'form-control'
-              .form-group 
-                = f.label :department, 'Department'
-                = f.text_field :department, class: 'form-control'
-              .form-group
-                = f.submit 'Update', class: 'btn btn-primary'
-                = link_to 'Back to Login', backtologin_path, class: 'btn btn-secondary'
+            %h5= "Email: #{@current_user.email}"
+            %h5= "Company Code: #{@current_user.company_code}"
+            %h5= "Department: #{@current_user.department}"
+
+            
