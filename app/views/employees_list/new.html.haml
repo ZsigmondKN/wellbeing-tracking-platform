@@ -1,0 +1,28 @@
+%main
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        .card.shadow-lg.p-3.mb-5.bg-white.rounded
+          .card-header.text-center
+            %h4 Add Employee
+          .card-body
+            = form_for @employee, url: employees_list_index_path, method: :post do |f|
+              .form-group
+                = f.label :email, 'Email'
+                = f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-control rounded-pill'
+              %br
+              .form-group
+                = f.label :password, 'Password'
+                = f.password_field :password, autocomplete: "new-password", class: 'form-control rounded-pill'
+              %br
+              .form-group
+                = f.label :company_code, 'Company Code'
+                = f.text_field :company_code, value: @manager.company_code, class: 'form-control rounded-pill', readonly: true
+              %br
+              .form-group
+                = f.label :department, 'Department'
+                = f.text_field :department, class: 'form-control rounded-pill'
+              %br
+              .form-group
+                = f.submit 'Add Employee', class: 'btn btn-primary rounded-pill'
+                = link_to 'Cancel', :back, class: 'btn btn-secondary rounded-pill'
