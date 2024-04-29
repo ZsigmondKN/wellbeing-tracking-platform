@@ -1,5 +1,22 @@
 %div.page-header
   Client Page
-
+  %br
 %div.page-description
   Client name: #{@client.company_name}
+  %br
+  Client code: #{@client.company_code}
+  %br
+  %div.page-subheader
+    Manager details
+  - if @manager
+    Manager email: #{@manager.email}
+    Manager password: #{@manager.password}
+    %br
+    edit manager email button 
+  - else
+    No manager found for this client.
+  %br
+  %br
+  = button_to 'Delete client', client_path(@client), method: :delete, data: { confirm: 'Are you sure?' }, class: 'button page-button'
+  %br
+  = button_to 'Back to clients list', clients_path, method: :get, class: 'button page-button'

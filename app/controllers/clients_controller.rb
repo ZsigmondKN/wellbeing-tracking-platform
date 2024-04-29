@@ -7,10 +7,14 @@ class ClientsController < ApplicationController
 
   def show
     @client = Client.find(params[:id])
+    unless @client
+      redirect_to clients_path, alert: "Client doesn't exist."
+    end
   end
 
   def new
     @client = Client.new
+    @client.build_user  
   end
 
   def edit
@@ -18,6 +22,7 @@ class ClientsController < ApplicationController
       
   def create
     @client = Client.new(client_params)
+    @manager = User.find_by(company_code: @client.company_code, role: 2)
   
     if @client.valid?
       @client.save
@@ -35,10 +40,10 @@ class ClientsController < ApplicationController
     end
   end
 
-  # def destroy
-  #   @category.destroy
-  #   redirect_to categories_url, notice: "Product was successfully destroyed.", status: :see_other
-  # end
+  def destroy
+    @client.destroy
+    redirect_to clients_path, notice: "Client was successfully deleted.", status: :see_other
+  end
 
   private
     # Use callbacks to share common setup or constraints between actions.
@@ -48,6 +53,6 @@ class ClientsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def client_params
-      params.require(:client).permit(:company_name)
+      params.require(:client).permit(:company_name, :company_code, user_attributes: [:email, :password])
     end  
 end

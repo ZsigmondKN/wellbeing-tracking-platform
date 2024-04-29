@@ -9,13 +9,14 @@ User.create!(email: "user@sheffield.ac.uk", company_code: "2", department: "HR",
 
 # Array of hashes representing dummy data
 companies = [
-  {company_name: "Company A"},
-  {company_name: "Company B"},
-  {company_name: "Company C"}
+  {company_name: "Company A", company_code: "1"},
+  {company_name: "Company B", company_code: "2"},
+  {company_name: "Company C", company_code: "3"}
 ]
 
 # Iterate over the array and create a new record for each hash
 companies.each do |company|
   Client.create(company)
-  p
 end
+
+

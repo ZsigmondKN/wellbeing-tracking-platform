@@ -5,7 +5,19 @@
   font-size: 4vh;
 }
 
+.page-subheader {
+  padding: 5px;
+  font-size: 3.2vh;
+}
+
 .page-description {
+  font-size: 2.5vh;
+  padding-left: 5px;
+  padding-bottom: 10px;
+  justify-content: space-between;
+}
+
+.page-row-description {
   display: flex;
   font-size: 2.5vh;
   padding-left: 5px;

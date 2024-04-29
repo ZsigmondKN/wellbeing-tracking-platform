@@ -1,5 +1,10 @@
 = simple_form_for(@client) do |f|
   .card-body
     = f.input :company_name
-  .card-footer.d-flex
+    = f.input :company_code
+    = f.simple_fields_for :user do |u|
+      = u.input :email, label: 'Associated manager email'
+      = u.input :password, label: 'Associated manager temporary password'
+  .card-footer.d-flex.justify-content-between
     = f.button :submit, class: 'btn btn-primary'
+    = link_to 'Back to list', clients_path, class: 'btn btn-secondary'
