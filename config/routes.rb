@@ -40,6 +40,7 @@ Rails.application.routes.draw do
   resources :wellbeing_surveys, only: [:new, :create, :index]
   get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
   resources :survey_history, only: [:index]
+  resources :employees_list, only: [:index]
 
   get '/view_wellbeing_surveys', to: 'wellbeing_surveys#index'
 

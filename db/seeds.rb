@@ -3,9 +3,12 @@
 
 User.delete_all
 
-User.create!(email: "manager@sheffield.ac.uk", company_code: "1", department: "IT", role: "manager", password: 'manager123', password_confirmation: 'manager123')
-User.create!(email: "admin@sheffield.ac.uk", company_code: "1", department: "admin", role: "admin", password: 'admin123', password_confirmation: 'admin123')
+User.create!(email: "manager@sheffield.ac.uk", company_code: "1", department: "Manager", role: "manager", password: 'manager123', password_confirmation: 'manager123')
+User.create!(email: "manager2@sheffield.ac.uk", company_code: "2", department: "Manager", role: "manager", password: 'manager123', password_confirmation: 'manager123')
+User.create!(email: "admin@sheffield.ac.uk", company_code: "1", department: "Admin", role: "admin", password: 'admin123', password_confirmation: 'admin123')
 User.create!(email: "user@sheffield.ac.uk", company_code: "2", department: "HR", role: "user", password: 'user123', password_confirmation: 'user123')
+User.create!(email: "testing1@sheffield.ac.uk", company_code: "1", department: "IT", role: "user", password: 'testing1', password_confirmation: 'testing1')
+User.create!(email: "testing2@sheffield.ac.uk", company_code: "1", department: "Marketing", role: "user", password: 'testing2', password_confirmation: 'testing2')
 
 # Array of hashes representing dummy data
 companies = [

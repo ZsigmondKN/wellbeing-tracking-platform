@@ -1,0 +1,14 @@
+.container
+  %h1 Add Employee
+  = form_for @employee, url: employees_list_path do |f|
+    = f.label :email
+    = f.text_field :email
+    = f.label :password
+    = f.password_field :password
+    = f.label :company_code
+    = f.text_field :company_code
+    = f.label :department
+    = f.text_field :department
+    = f.label :role
+    = f.select :role, User.roles.keys
+    = f.submit "Add Employee"

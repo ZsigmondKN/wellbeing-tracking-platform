@@ -1,0 +1,27 @@
+.container
+  %h1 Employees List
+  %br
+  %table.table.table-striped
+    %thead
+      %tr
+        %th ID
+        %th Company Code
+        %th Email
+        %th Department
+        %th Role
+        %th Sign In Count
+        %th Current Sign In At
+        %th Last Sign In At
+        -# Add more columns as needed
+    %tbody
+      - @employees.each do |employee|
+        %tr
+          %td= employee.id
+          %td= employee.company_code
+          %td= employee.email
+          %td= employee.department
+          %td= employee.role
+          %td= employee.sign_in_count
+          %td= employee.current_sign_in_at
+          %td= employee.last_sign_in_at
+          -# Add more cells as needed
