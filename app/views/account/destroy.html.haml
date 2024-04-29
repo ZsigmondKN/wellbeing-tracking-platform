@@ -1,0 +1,24 @@
+
+%main
+  %div.content-wrapper
+    .center
+      %h1= "Are you sure you want to delete your account? (There's no coming back!)"
+    .center
+      %button.alert.flex-item
+        = link_to "Account", '/account', class: 'btn btn-outline-secondary ms-1 btn-lg'
+      
+      %button.alert.flex-item
+        = link_to "Edit Account", '/account/edit', class: 'btn btn-outline-secondary ms-1 btn-lg'
+      
+      %button.alert.flex-item
+        = link_to "Change password", '/account/edit/password', class: 'btn btn-outline-secondary ms-1 btn-lg'
+    
+      %button.alert.flex-item
+        = link_to "Delete Account", '/account/edit/delete', class: 'btn btn-danger btn-outline-secondary ms-1 btn-lg', style: "color: white"
+
+
+    %div.center
+      %button.alert.flex-item
+        = link_to "Delete My Account Forever", '/', class: 'btn btn-danger btn-outline-secondary ms-1 btn-lg', style: "color: white", method: :delete
+
+    

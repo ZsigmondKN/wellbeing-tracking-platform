@@ -26,6 +26,9 @@ class UsersController < ApplicationController
   end
 
   def destroy
+    session[:user_id]
+    @user = User.find(params[:id])
+    @user.destroy
   end
 
   private

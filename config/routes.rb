@@ -18,9 +18,10 @@ Rails.application.routes.draw do
   get 'employee_dashboard', to: 'employee_dashboard#index'
   get 'manager_dashboard', to: 'manager_dashboard#index'
   get 'admin_dashboard', to: 'admin_dashboard#index'
-  get 'account', to: 'account#index'
-  get 'account/edit', to: 'account#edit'
+  # get 'account', to: 'account#index'
+  # get 'account/edit', to: 'account#edit'
   get 'account/edit/password', to: 'account#change_password'
+  get 'account/edit/delete', to: 'account#destroy'
   get 'survey_calendar', to: 'survey_calendar#index'
   resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
