@@ -1,0 +1,2 @@
+class SurveyCalendarController < ApplicationController
+end

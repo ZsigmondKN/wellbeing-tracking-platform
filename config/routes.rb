@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get 'controllername/new'
+  get 'controllername/create'
   resources :profile_questions
   get 'password_reset/new'
   resources :password_reset, only: [:new, :create]
@@ -19,6 +21,7 @@ Rails.application.routes.draw do
   get 'account', to: 'account#index'
   get 'account/edit', to: 'account#edit'
   get 'account/edit/password', to: 'account#change_password'
+  get 'survey_calendar', to: 'survey_calendar#index'
   resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
   resources :admin_dashboard, only: [:index]

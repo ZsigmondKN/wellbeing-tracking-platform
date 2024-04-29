@@ -54,6 +54,7 @@ gem 'hamlit'
 gem 'hamlit-rails'
 
 gem 'simple_form'
+gem 'simple_calendar', '~> 3.0', '>= 3.0.4'
 
 gem 'draper'
 
