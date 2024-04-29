@@ -16,4 +16,39 @@ class EmployeesListController < ApplicationController
             redirect_to employees_list_path, alert: "Access denied."
         end
     end
+
+    def new
+        # Create a new employee
+        @employee = User.new
+        @manager = current_user
+    end
+
+    def create
+        # Create a new employee
+        @manager = current_user
+        @employee = User.new(user_params)
+        if @employee.save
+          redirect_to employees_list_index_path, notice: "Employee added successfully."
+        else
+          render :new
+        end
+    end
+
+    def destroy
+        # Delete an employee
+        @employee = User.find(params[:id])
+        if @employee.destroy
+            flash[:notice] = "Employee deleted successfully."
+        else
+            flash[:alert] = "Error removing employee."
+        end
+        redirect_to employees_list_index_path
+    end
+
+    private
+
+    def user_params
+        # Permitting the required parameters
+        params.require(:user).permit(:email, :password, :company_code, :department, :role)
+    end
 end

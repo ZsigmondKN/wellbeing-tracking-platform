@@ -24,4 +24,5 @@
           %td= employee.sign_in_count
           %td= employee.current_sign_in_at
           %td= employee.last_sign_in_at
-          -# Add more cells as needed
+          %td= link_to 'Delete', employees_list_path(employee.id), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
+  = link_to 'Add Employee', new_employees_list_path, class: 'btn btn-primary'
