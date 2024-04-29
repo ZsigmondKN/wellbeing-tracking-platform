@@ -18,9 +18,16 @@
           .card-header
             %h4 Edit Account
           .card-body
-            = form_for :user do |f|
-              = f.label :email, 'Email'
-              = f.email_field :email, class: 'form-control rounded-pill'
-            
-              = f.submit 'Register', class: 'btn btn-primary rounded-pill'
-              = link_to 'Back to Login', backtologin_path, class: 'btn btn-secondary rounded-pill'
+            = form_for :user, url: registration_path do |f|
+              .form-group
+                = f.label :email, 'Email'
+                = f.email_field :email, class: 'form-control'
+              .form-group
+                = f.label :company_code, 'Company Code'
+                = f.text_field :company_code, class: 'form-control'
+              .form-group 
+                = f.label :department, 'Department'
+                = f.text_field :department, class: 'form-control'
+              .form-group
+                = f.submit 'Update', class: 'btn btn-primary'
+                = link_to 'Back to Login', backtologin_path, class: 'btn btn-secondary'

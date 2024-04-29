@@ -19,7 +19,7 @@ class ApplicationController < ActionController::Base
     when "manager"
       manager_dashboard_path
     else
-      root_path
+      employee_dashboard_path
     end
   end
 

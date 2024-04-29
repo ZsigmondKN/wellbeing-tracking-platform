@@ -4,7 +4,7 @@ class SessionsController < ApplicationController
 
   def create
     user = User.find_by(email: params[:session][:email])
-    if user&.authenticate(params[:session][:password])
+    if user&.valid_password?(params[:session][:password])
       #0 = admin, 1 = manager, 2 = user
       case user.role
       when "admin"
@@ -12,7 +12,7 @@ class SessionsController < ApplicationController
       when "manager"
         redirect_to manager_dashboard_path
       else
-        redirect_to home_path, notice: "Logged in!"
+        redirect_to employee_dashboard_path, notice: "Logged in!"
       end
     else
       flash.now[:alert] = "Invalid email or password"
@@ -21,7 +21,7 @@ class SessionsController < ApplicationController
   end
 
   def destroy
-
-    redirect_to root_url, notice: "Logged out!"
+    redirect_to root_url, notice: "Logged out!", allow_other_host: true
   end
+
 end

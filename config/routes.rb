@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :profile_questions
   get 'password_reset/new'
   resources :password_reset, only: [:new, :create]
 
@@ -23,20 +24,18 @@ Rails.application.routes.draw do
   resources :contact_us, only: [:index]
   resources :account, only: [:index]
   resources :privacy_policy
-  resources :journeys do
-    collection do
-      get '/admin', to: 'journeys#admin'
-      get '/dashboard', to: 'journeys#dashboard'
-    end
-  end
   resources :journey_surveys do
     collection do
       get '/admin', to: 'journey_surveys#admin'
     end
   end
 
-  resources :wellbeing_surveys, only: [:new, :create]
+  resources :users, only: [:new, :create]
+  resources :wellbeing_surveys, only: [:new, :create, :index]
   get '/wellbeing_surveys', to: redirect('/wellbeing_surveys/new')
+  resources :survey_history, only: [:index]
+
+  get '/view_wellbeing_surveys', to: 'wellbeing_surveys#index'
 
   root "pages#home"
 end

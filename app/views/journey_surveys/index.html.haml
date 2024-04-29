@@ -19,37 +19,41 @@
           = link_to 'Ready for another submission?', new_journey_survey_path, class: 'stbtn', style: 'text-decoration: none;'
 
   .card
-    .card-header(style='text-align: center;')
-      %h3 Journey Surveys Taken 
+    - if @journey_surveys.empty?
+      .card-header(style='text-align: center;')
+        %h3 No Surveys Taken Yet
+    - else
+      .card-header(style='text-align: center;')
+        %h3 Journey Surveys Taken 
 
-    %table.table
-      %thead
-        %tr
-          %th Confidence
-          %th Wellbeing
-          %th Relationship
-          %th Financial
-          %th Stress
-          %th Alcohol
-          %th Exercise
-          %th Date Answered
-          %th
-      %tbody
-        - @journey_surveys.each do |journey_survey|
+      %table.table
+        %thead
           %tr
-            %td= journey_survey.confidence
-            %td= journey_survey.wellbeing
-            %td= journey_survey.relationship
-            %td= journey_survey.financial
-            %td= journey_survey.stress
-            %td= journey_survey.alcohol
-            %td= journey_survey.exercise
-            %td= journey_survey.created_at
-            %td
-              .btn-toolbar.float-end
-                = link_to 'Show', journey_survey, class: 'btn btn-outline-secondary btn-sm'
-                = link_to 'Edit', edit_journey_survey_path(journey_survey), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', journey_survey, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+            %th Confidence
+            %th Wellbeing
+            %th Relationship
+            %th Financial
+            %th Stress
+            %th Alcohol
+            %th Exercise
+            %th Date Answered
+            %th
+        %tbody
+          - @journey_surveys.each do |journey_survey|
+            %tr
+              %td= journey_survey.confidence
+              %td= journey_survey.wellbeing
+              %td= journey_survey.relationship
+              %td= journey_survey.financial
+              %td= journey_survey.stress
+              %td= journey_survey.alcohol
+              %td= journey_survey.exercise
+              %td= journey_survey.created_at
+              %td
+                .btn-toolbar.float-end
+                  = link_to 'Show', journey_survey, class: 'btn btn-outline-secondary btn-sm'
+                  = link_to 'Edit', edit_journey_survey_path(journey_survey), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                  = link_to 'Delete submission', journey_survey, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
   .card(style="margin: 10px; margin-left:40%;margin-right:40%;") 
     .card-header(style='text-align: center;')
       %span 

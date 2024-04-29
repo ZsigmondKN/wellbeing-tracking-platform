@@ -1,0 +1,20 @@
+%h1 Previous Wellbeing Surveys
+%ul
+    - @user_surveys.each do |survey|
+        %li
+            = "Survey Date: #{survey.created_at}"
+            %br
+            = "Optimism: #{survey.optimism}"
+            %br
+            = "Useful: #{survey.useful}"
+            %br
+            = "Relaxed: #{survey.relaxed}"
+            %br
+            = "Problems: #{survey.problems}"
+            %br
+            = "Thinking: #{survey.thinking}"
+            %br
+            = "Closeness: #{survey.closeness}"
+            %br
+            = "Decisiveness: #{survey.decisiveness}"
+            %br
