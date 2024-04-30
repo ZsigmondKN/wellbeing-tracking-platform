@@ -1,0 +1,31 @@
+-# Admin Statistics View
+
+%div.page-header
+  Statistics
+
+%div.page-row-description
+  Total number of Manager: #{@managers.count}
+  %div.page-button-box
+    = button_to 'Go to list of clients', '/clients', method: :get, class: 'button page-button'
+
+.admin-scrollable-table
+  %table
+    %thead
+      %tr
+        %th Company Name
+        %th Code
+        %th Amount of Employees
+        %th Manager In Charge
+        %th Statistics
+        %th Survey History
+
+    %tbody
+      - @companies.each do |manager|
+        %tr
+          %td= manager[:company_name]
+          %td= manager.company_code || 'Nil'
+          %td= employee_list(manager.company_code).count
+          %td= find_manager(manager.company_code)&.email || '(No manager found)'
+          %td Stats
+          %td
+            = button_to 'History', '/survey_history', method: :get, class: 'button page-button'
