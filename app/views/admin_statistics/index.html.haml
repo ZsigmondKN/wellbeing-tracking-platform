@@ -28,4 +28,4 @@
           %td= find_manager(manager.company_code)&.email || '(No manager found)'
           %td Stats
           %td
-            = button_to 'History', '/survey_history', method: :get, class: 'button page-button'
+            = link_to 'History', survey_history_index_path(manager_code: manager.company_code), method: :get, class: 'button page-button'
