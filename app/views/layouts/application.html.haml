@@ -28,7 +28,7 @@
         = render partial: 'layouts/admin_header'
       - if current_user.manager?
         = render partial: 'layouts/manager_header'
-      - else
+      - if current_user.user?
         = render partial: 'layouts/employee_header'
     - else
       = render partial: 'layouts/visitor_header'
