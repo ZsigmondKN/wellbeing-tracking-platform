@@ -7,6 +7,7 @@ class ClientsController < ApplicationController
 
   def show
     @client = Client.find(params[:id])
+    @manager = User.find_by(company_code: @client.company_code, role: 1)
     unless @client
       redirect_to clients_path, alert: "Client doesn't exist."
     end
@@ -53,6 +54,6 @@ class ClientsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def client_params
-      params.require(:client).permit(:company_name, :company_code, user_attributes: [:email, :password])
+      params.require(:client).permit(:company_name, :company_code, user_attributes: [:id, :email, :password])
     end  
 end
