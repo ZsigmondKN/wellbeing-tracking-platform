@@ -19,11 +19,14 @@ class UsersController < ApplicationController
   def update
     @user = User.find(params[:id])
     if @user.update(user_params)
-      redirect_to account_path
+      puts "Current user: #{current_user.inspect}"
+      redirect_to account_index_path, notice: "You have updated your account."
     else
-      render "account/index" , status: :unprocessable_entity
+      render "pages/home" , status: :unprocessable_entity
+      flash[:alert] = "Cannot edit account."
     end
   end
+
 
   def destroy
     session[:user_id]
@@ -35,5 +38,9 @@ class UsersController < ApplicationController
 
   def user_params
     params.require(:user).permit(:email, :password, :password_confirmation, :company_code, :department)
+  end
+
+  def password_params
+    params.require(:user).permit(:password, :password_confirmation)
   end
 end

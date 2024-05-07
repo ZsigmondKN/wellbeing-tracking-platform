@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get 'password/edit'
+  get 'password/update'
   get 'admin_statistics/index'
   get 'controllername/new'
   get 'controllername/create'
@@ -21,7 +23,8 @@ Rails.application.routes.draw do
   get 'admin_dashboard', to: 'admin_dashboard#index'
   # get 'account', to: 'account#index'
   # get 'account/edit', to: 'account#edit'
-  get 'account/edit/password', to: 'account#change_password'
+  get 'account/password', to: 'password#edit'
+  patch 'account/password', to: 'password#update'
   get 'account/edit/delete', to: 'account#destroy'
   get 'survey_calendar', to: 'survey_calendar#index'
   resources :support, only: [:index]
