@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get 'admin_statistics/index'
   get 'controllername/new'
   get 'controllername/create'
   resources :profile_questions
@@ -23,6 +24,7 @@ Rails.application.routes.draw do
   get 'account/edit/password', to: 'account#change_password'
   get 'account/edit/delete', to: 'account#destroy'
   get 'survey_calendar', to: 'survey_calendar#index'
+  resources :support, only: [:index]
   resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
   resources :admin_dashboard, only: [:index]
@@ -36,6 +38,7 @@ Rails.application.routes.draw do
       get '/admin', to: 'journey_surveys#admin'
     end
   end
+  resources :admin_statistics, only: [:index] 
 
   resources :users, only: [:new, :create]
   resources :wellbeing_surveys, only: [:new, :create, :index]
