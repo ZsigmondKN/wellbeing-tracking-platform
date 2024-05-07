@@ -1,98 +1,134 @@
-
 = form_for @wellbeing_survey do |f|
   = f.hidden_field :user_id, value: current_user.id
-  %div
-    %h2 Please tick the box that best describes your experience
-    %br
-    = f.label :optimism, "I've been feeling optimistic about the future"
-    %br
-    = f.radio_button :optimism, '1'
-    1. None of the time
-    = f.radio_button :optimism, '2'
-    2. Rarely
-    = f.radio_button :optimism, '3'
-    3. Some of the time
-    = f.radio_button :optimism, '4'
-    4. Often
-    = f.radio_button :optimism, '5'
-    5. All of the time
-    %br
-    = f.label :useful, "I've been feeling useful"
-    %br
-    = f.radio_button :useful, '1'
-    1. None of the time
-    = f.radio_button :useful, '2'
-    2. Rarely
-    = f.radio_button :useful, '3'
-    3. Some of the time
-    = f.radio_button :useful, '4'
-    4. Often
-    = f.radio_button :useful, '5'
-    5. All of the time
-    %br
-    = f.label :relaxed, "I've been feeling relaxed"
-    %br
-    = f.radio_button :relaxed, '1'
-    1. None of the time
-    = f.radio_button :relaxed, '2'
-    2. Rarely
-    = f.radio_button :relaxed, '3'
-    3. Some of the time
-    = f.radio_button :relaxed, '4'
-    4. Often
-    = f.radio_button :relaxed, '5'
-    5. All of the time
-    %br
-      = f.label :problems, "I've been dealing with problems well"
-    %br
-    = f.radio_button :problems, '1'
-    1. None of the time
-    = f.radio_button :problems, '2'
-    2. Rarely
-    = f.radio_button :problems, '3'
-    3. Some of the time
-    = f.radio_button :problems, '4'
-    4. Often
-    = f.radio_button :problems, '5'
-    5. All of the time
-    %br
-      = f.label :thinking, "I've been thinking clearly"
-    %br
-    = f.radio_button :thinking, '1'
-    1. None of the time
-    = f.radio_button :thinking, '2'
-    2. Rarely
-    = f.radio_button :thinking, '3'
-    3. Some of the time
-    = f.radio_button :thinking, '4'
-    4. Often
-    = f.radio_button :thinking, '5'
-    5. All of the time
-    %br
-      = f.label :closeness, "I've been feeling close to other people"
-    %br
-    = f.radio_button :closeness, '1'
-    1. None of the time
-    = f.radio_button :closeness, '2'
-    2. Rarely
-    = f.radio_button :closeness, '3'
-    3. Some of the time
-    = f.radio_button :closeness, '4'
-    4. Often
-    = f.radio_button :closeness, '5'
-    5. All of the time
-    %br
-      = f.label :decisiveness, "I've been able to make up my own mind about things"
-    %br
-    = f.radio_button :decisiveness, '1'
-    1. None of the time
-    = f.radio_button :decisiveness, '2'
-    2. Rarely
-    = f.radio_button :decisiveness, '3'
-    3. Some of the time
-    = f.radio_button :decisiveness, '4'
-    4. Often
-    = f.radio_button :decisiveness, '5'
-    5. All of the time
-    = f.submit 'Submit', class: 'btn btn-primary'
+  .card-body
+    .card(style='text-align: center; margin:10px; max-width: 1200px; margin: 0 auto;')
+      .card-header(style="text-transform: capitalize;")
+        %h2 Please tick the box that best describes your experience
+        %br
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :optimism, "I've been feeling optimistic about the future"
+              %br
+              = f.radio_button :optimism, '1'
+              1. None of the time
+              = f.radio_button :optimism, '2'
+              2. Rarely
+              = f.radio_button :optimism, '3'
+              3. Some of the time
+              = f.radio_button :optimism, '4'
+              4. Often
+              = f.radio_button :optimism, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
 
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :useful, "I've been feeling useful"
+              %br
+              = f.radio_button :useful, '1'
+              1. None of the time
+              = f.radio_button :useful, '2'
+              2. Rarely
+              = f.radio_button :useful, '3'
+              3. Some of the time
+              = f.radio_button :useful, '4'
+              4. Often
+              = f.radio_button :useful, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :relaxed, "I've been feeling relaxed"
+              %br
+              = f.radio_button :relaxed, '1'
+              1. None of the time
+              = f.radio_button :relaxed, '2'
+              2. Rarely
+              = f.radio_button :relaxed, '3'
+              3. Some of the time
+              = f.radio_button :relaxed, '4'
+              4. Often
+              = f.radio_button :relaxed, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :problems, "I've been dealing with problems well"
+              %br
+              = f.radio_button :problems, '1'
+              1. None of the time
+              = f.radio_button :problems, '2'
+              2. Rarely
+              = f.radio_button :problems, '3'
+              3. Some of the time
+              = f.radio_button :problems, '4'
+              4. Often
+              = f.radio_button :problems, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :thinking, "I've been thinking clearly"
+              %br
+              = f.radio_button :thinking, '1'
+              1. None of the time
+              = f.radio_button :thinking, '2'
+              2. Rarely
+              = f.radio_button :thinking, '3'
+              3. Some of the time
+              = f.radio_button :thinking, '4'
+              4. Often
+              = f.radio_button :thinking, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :closeness, "I've been feeling close to other people"
+              %br
+              = f.radio_button :closeness, '1'
+              1. None of the time
+              = f.radio_button :closeness, '2'
+              2. Rarely
+              = f.radio_button :closeness, '3'
+              3. Some of the time
+              = f.radio_button :closeness, '4'
+              4. Often
+              = f.radio_button :closeness, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+
+        .card-body
+          .card(style='text-align: center; margin:10px;')
+            .card-header(style="text-transform: capitalize;")
+              = f.label :decisiveness, "I've been able to make up my own mind about things"
+              %br
+              = f.radio_button :decisiveness, '1'
+              1. None of the time
+              = f.radio_button :decisiveness, '2'
+              2. Rarely
+              = f.radio_button :decisiveness, '3'
+              3. Some of the time
+              = f.radio_button :decisiveness, '4'
+              4. Often
+              = f.radio_button :decisiveness, '5'
+              5. All of the time
+              %br
+        .card-footer.d-flex
+  .card-footer.d-flex
+    = f.submit 'Submit', class: 'btn btn-primary'

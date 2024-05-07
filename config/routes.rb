@@ -50,6 +50,8 @@ Rails.application.routes.draw do
   resources :employees_list, only: [:index, :new, :create, :destroy]
 
   get '/view_wellbeing_surveys', to: 'wellbeing_surveys#index'
+  get '/wellbeing_surveys/update_chart', to: 'wellbeing_surveys#update_chart'
+
 
   root "pages#home"
 end
