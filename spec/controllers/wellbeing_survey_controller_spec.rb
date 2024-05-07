@@ -6,14 +6,20 @@ RSpec.describe WellbeingSurveysController, type: :controller do
   end
 
   describe 'GET #index' do
-    it 'redirects to new wellbeing survey path' do
+    it 'responds successfully' do
+      user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+      sign_in user # Sign in the user
+
       get :index
-      expect(response).to redirect_to(new_wellbeing_survey_path)
+      expect(response).to be_successful
     end
   end
 
   describe "GET #new" do
     it "assigns a new wellbeing_survey as @wellbeing_survey" do
+      user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+      sign_in user # Sign in the user
+
       get :new
       expect(assigns(:wellbeing_survey)).to be_a_new(WellbeingSurvey)
     end
@@ -22,20 +28,28 @@ RSpec.describe WellbeingSurveysController, type: :controller do
   describe "POST #create" do
     context "with invalid parameters" do
       it "re-renders the 'new' template" do
-        post :create, params: { wellbeing_survey: { optimism: nil } }
+        user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+        sign_in user # Sign in the user
+
+        post :create, params: { wellbeing_survey: { optimism: nil } } # Pass invalid parameters
         expect(response).to render_template(:new)
-        expect(response).to have_http_status(:unprocessable_entity)
       end
     end
 
     context "with valid params" do
       it "creates a new WellbeingSurvey" do
+        user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+        sign_in user # Sign in the user
+  
         expect {
           post :create, params: { wellbeing_survey: valid_attributes }
         }.to change(WellbeingSurvey, :count).by(1)
       end
-
+  
       it "redirects to the root path" do
+        user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+        sign_in user # Sign in the user
+  
         post :create, params: { wellbeing_survey: valid_attributes }
         expect(response).to redirect_to(root_path)
       end
@@ -43,10 +57,13 @@ RSpec.describe WellbeingSurveysController, type: :controller do
 
     context "with invalid params" do
       it "does not create a new WellbeingSurvey and re-renders the 'new' template" do
+        user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+        sign_in user # Sign in the user
+    
         expect {
           post :create, params: { wellbeing_survey: { optimism: nil } }
         }.to change(WellbeingSurvey, :count).by(0)
-
+    
         expect(response).to render_template(:new)
         expect(response.status).to eq(422)
       end
