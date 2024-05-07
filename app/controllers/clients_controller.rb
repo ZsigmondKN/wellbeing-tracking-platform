@@ -34,10 +34,13 @@ class ClientsController < ApplicationController
   end
   
   def update
-    if @client.update(client_params)
-      redirect_to client_path, notice: "Client was successfully updated.", status: :see_other
+    @client = Client.find(params[:id])
+    @user = User.find_by(company_code: client_params[:company_code])
+    
+    if @user && @client.update(client_params)
+      redirect_to @client, notice: "Client was successfully updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit
     end
   end
 
@@ -54,6 +57,6 @@ class ClientsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def client_params
-      params.require(:client).permit(:company_name, :company_code, user_attributes: [:id, :email, :password])
+      params.require(:client).permit(:company_name, :company_code, :user_id, user_attributes: [:id, :email, :password, :company_code])
     end  
 end

@@ -3,10 +3,14 @@
 require 'rails_helper'
 
 RSpec.describe ClientsController, type: :controller do
-  let(:valid_attributes) { { company_name: 'Test Company' } }
+  let(:user) { FactoryBot.create(:user) }
+  let(:user_attributes) { { id: user.id, email: user.email, password: user.password } }
+  let(:valid_attributes) { { company_name: 'Test Company', user_attributes: user_attributes } }
 
   describe "GET #index" do
     it "assigns all clients as @clients" do
+      user = FactoryBot.create(:user)
+      valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
       client = Client.create! valid_attributes
       get :index
       expect(assigns(:clients)).to eq([client])
@@ -15,6 +19,8 @@ RSpec.describe ClientsController, type: :controller do
 
   describe "GET #show" do
     it "assigns the requested client as @client" do
+      user = FactoryBot.create(:user)
+      valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
       client = Client.create! valid_attributes
       get :show, params: { id: client.to_param }
       expect(assigns(:client)).to eq(client)
@@ -30,6 +36,8 @@ RSpec.describe ClientsController, type: :controller do
 
   describe "GET #edit" do
     it "assigns the requested client as @client" do
+      user = FactoryBot.create(:user)
+      valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
       client = Client.create! valid_attributes
       get :edit, params: { id: client.to_param }
       expect(assigns(:client)).to eq(client)
@@ -39,18 +47,24 @@ RSpec.describe ClientsController, type: :controller do
   describe "POST #create" do
     context "with valid params" do
       it "creates a new Client" do
+        user = FactoryBot.create(:user)
+        valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
         expect {
           post :create, params: { client: valid_attributes }
         }.to change(Client, :count).by(1)
       end
 
       it "assigns a newly created client as @client" do
+        user = FactoryBot.create(:user)
+        valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
         post :create, params: { client: valid_attributes }
         expect(assigns(:client)).to be_a(Client)
         expect(assigns(:client)).to be_persisted
       end
 
       it "redirects to the created client" do
+        user = FactoryBot.create(:user)
+        valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
         post :create, params: { client: valid_attributes }
         expect(response).to redirect_to(Client.last)
       end
@@ -74,34 +88,54 @@ RSpec.describe ClientsController, type: :controller do
       let(:new_attributes) { { company_name: 'New Company' } }
 
       it "updates the requested client" do
-        client = Client.create! valid_attributes
+        user = User.create!(email: 'test@example.com', password: 'password', company_code: 'test_code')
+        client = Client.create!(company_name: 'Test Company', company_code: user.company_code)
+      
+        new_attributes = { company_name: 'New Company', company_code: user.company_code }
+      
         put :update, params: { id: client.to_param, client: new_attributes }
         client.reload
+      
         expect(client.company_name).to eq('New Company')
+        expect(client.company_code).to eq(user.company_code)
       end
 
       it "assigns the requested client as @client" do
-        client = Client.create! valid_attributes
+        user = User.create!(email: 'test@example.com', password: 'password')
+        client = Client.create!(company_name: 'Test Company', user: user)
         put :update, params: { id: client.to_param, client: new_attributes }
         expect(assigns(:client)).to eq(client)
       end
 
-      it "redirects to the client" do
-        client = Client.create! valid_attributes
+      it "redirects to client" do
+        user = User.create!(email: 'test@example.com', password: 'password', company_code: 'test_code')
+        client = Client.create!(company_name: 'Test Company', company_code: user.company_code)
+      
+        new_attributes = { 
+          company_name: 'New Company', 
+          company_code: user.company_code, 
+          user_attributes: { id: user.id, email: 'new@example.com', password: 'newpassword' } 
+        }
+      
         put :update, params: { id: client.to_param, client: new_attributes }
+        client.reload
+      
         expect(response).to redirect_to(client)
+        expect(client.user.reload.email).to eq('new@example.com')
       end
     end
 
     context "with invalid params" do
       it "assigns the client as @client" do
-        client = Client.create! valid_attributes
+        user = User.create!(email: 'test@example.com', password: 'password')
+        client = Client.create!(company_name: 'Test Company', user: user)
         put :update, params: { id: client.to_param, client: { company_name: nil } }
         expect(assigns(:client)).to eq(client)
       end
-
+    
       it "re-renders the 'edit' template" do
-        client = Client.create! valid_attributes
+        user = User.create!(email: 'test@example.com', password: 'password')
+        client = Client.create!(company_name: 'Test Company', user: user)
         put :update, params: { id: client.to_param, client: { company_name: nil } }
         expect(response).to render_template("edit")
       end
