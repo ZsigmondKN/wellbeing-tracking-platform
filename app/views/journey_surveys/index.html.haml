@@ -17,6 +17,12 @@
           %li You can track any changes over the time
           %br 
           = link_to 'Ready for another submission?', new_journey_survey_path, class: 'stbtn', style: 'text-decoration: none;'
+  
+  .card(style='margin: 1em;')
+    .card-header(style='text-align: center;')
+      %h2 Statistics
+    = line_chart @journey_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
+                xtitle: "Date taken", ytitle: "Score"
 
   .card
     - if @journey_surveys.empty?
@@ -80,5 +86,7 @@
         %tr
           %td 5
           %td As good as it gets
+        %div.dashboard-button-box
+          = link_to 'Expand', '/employee_dashboard', class: 'button dashboard-button'
 
 %footer

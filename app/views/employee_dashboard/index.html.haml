@@ -1,22 +1,50 @@
-.dashboard-back 
-  .dashboard-box-holder
-    .dashboard-box
-      .dashboard-box-title
-        %div.dashboard-header 
-          Survey History:
-        %div.dashboard-diagram 
-          = image_pack_tag 'images/chart_example_1.png', class: 'placeholder-picture new-class'
-        %div.dashboard-description
-          If you wanna smash: To add a class to an image in HAML, you can add the class directly to the image_pack_tag helper. Here's how you can modify your HAML code:If you wanna smash: To add a class to an image in HAML, you can add the class directly to the image_pack_tag helper. Here's how you can modify your HAML code:
-        %div.dashboard-button-box
-          = button_to 'Expand', '/', class: 'button dashboard-button'
-    .dashboard-box 
-      .dashboard-box-title
-        %div.dashboard-header 
-          Available Support:  
-        %div.dashboard-diagram 
-          = image_pack_tag 'images/chart_example_2.png', class: 'placeholder-picture new-class'
-        %div.dashboard-description
-          If you wanna smash: To add a class to an image in HAML, you can add the class directly to the image_pack_tag helper. Here's how you can modify your HAML code:If you wanna smash: To add a class to an image in HAML, you can add the class directly to the image_pack_tag helper. Here's how you can modify your HAML code:
-        %div.dashboard-button-box
-          = button_to 'Expand', '/', class: 'button dashboard-button'
+-# Employee Dashboard
+
+%head
+  %title HAYT Home
+  %meta{ charset: 'utf-8' }
+  %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }
+
+%body
+  %section.what
+    .content-wrapper
+      = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+      %div
+        %h2.tracking-in-expand Welcome !
+        %ul.tracking-in-expand
+          %li How Are You Today?
+          %li Here is the statistics from the surveys you have taken
+          %br 
+            = link_to 'Check your calendar for upcoming survey', '/survey_calendar', class: 'stbtn', style: 'text-decoration: none;'
+  %div(class="container text-center")
+    %div(class="row")
+      %div(class="col")
+        .dashboard-box
+          %div.dashboard-header 
+            Wellbeing Statistics:
+          %div.dashboard-diagram 
+            - # = bar_chart User.group(:role).count
+            = line_chart @wellbeing_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
+                xtitle: "Date taken", ytitle: "Score"
+          %div.dashboard-description
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut euismod lacus, 
+            eu consectetur turpis. Maecenas non erat pretium, gravida elit egestas, cursus massa. 
+            Morbi sit amet magna nec enim tempor hendrerit nec vel neque. Quisque interdum purus sapien, 
+            quis sodales lorem ultrices at. Suspendisse lorem lectus, malesuada sed urna non, faucibus iaculis est.
+            Nam vel rhoncus dolor, in imperdiet nibh. Nam dignissim laoreet ligula ut suscipit.
+      %div(class="col")
+        .dashboard-box
+          %div.dashboard-header 
+            Your Journey so far:  
+          %div.dashboard-diagram 
+            - # = pie_chart [["Football", 10], ["Basketball", 5]]
+            - # = line_chart [["2021-01-01", 2], ["2021-01-02", 3]]
+            - # = column_chart [["Football", 10], ["Basketball", 5]]
+            = line_chart @journey_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
+                xtitle: "Date taken", ytitle: "Score"
+          %div.dashboard-description
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut euismod lacus, 
+            eu consectetur turpis. Maecenas non erat pretium, gravida elit egestas, cursus massa. 
+            Morbi sit amet magna nec enim tempor hendrerit nec vel neque. Quisque interdum purus sapien, 
+            quis sodales lorem ultrices at. Suspendisse lorem lectus, malesuada sed urna non, faucibus iaculis est.
+            Nam vel rhoncus dolor, in imperdiet nibh. Nam dignissim laoreet ligula ut suscipit.
