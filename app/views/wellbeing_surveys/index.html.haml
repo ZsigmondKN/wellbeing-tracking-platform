@@ -1,20 +1,87 @@
-%h1 Previous Wellbeing Surveys
-%ul
-    - @user_surveys.each do |survey|
-        %li
-            = "Survey Date: #{survey.created_at}"
-            %br
-            = "Optimism: #{survey.optimism}"
-            %br
-            = "Useful: #{survey.useful}"
-            %br
-            = "Relaxed: #{survey.relaxed}"
-            %br
-            = "Problems: #{survey.problems}"
-            %br
-            = "Thinking: #{survey.thinking}"
-            %br
-            = "Closeness: #{survey.closeness}"
-            %br
-            = "Decisiveness: #{survey.decisiveness}"
-            %br
+%head
+  %title HAYT Home
+  %meta{ charset: 'utf-8' }
+  %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }
+
+%body
+  %section.what
+    .content-wrapper
+      = image_pack_tag 'images/hayt_logo.png', class: 'hayt-logo'
+      %div
+        %h2.tracking-in-expand Wellbeing Survey 
+        %ul.tracking-in-expand
+          %li How Are You Today?
+          %li Questions designed to checkin on how you are doing
+          %li You can track any changes over the time
+          %li * If multiple surveys are taken on the same day, an average value will be produced for that day
+          %br 
+          = link_to 'Ready for another submission?', new_wellbeing_survey_path, class: 'stbtn', style: 'text-decoration: none;'
+
+  .card
+    = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}}}, xtitle: "Date", ytitle: "Value"
+  
+  = form_tag({controller: "wellbeing_surveys", action: "update_chart" }, method: "get") do
+    = select_tag :attribute, options_for_select(["optimism", "useful", "relaxed", "problems", "thinking", "closeness", "decisiveness"])
+    = submit_tag "Update Chart"
+
+  .card
+    - if @user_surveys.empty?
+      .card-header(style='text-align: center;')
+        %h3 No Surveys Taken Yet
+    - else
+      .card-header(style='text-align: center;')
+        %h3 Wellbeing Surveys Taken 
+
+      %table.table
+        %thead
+          %tr
+            %th Optimism
+            %th Useful
+            %th Relaxed
+            %th Problems
+            %th Thinking
+            %th Closeness
+            %th Decisiveness
+            %th Date Answered
+            %th
+        %tbody
+          - @user_surveys.each do |survey|
+            %tr
+              %td= survey.optimism
+              %td= survey.useful
+              %td= survey.relaxed 
+              %td= survey.problems 
+              %td= survey.thinking 
+              %td= survey.closeness 
+              %td= survey.decisiveness 
+              %td= survey.created_at 
+              %td
+
+  .card(style="margin: 10px; margin-left:40%;margin-right:40%;") 
+    .card-header(style='text-align: center;')
+      %span 
+        %strong Legend
+    %table.table(style='text-align: center;')
+      %thead
+        %tr
+          %th Answer   
+          %th Description
+          %th 
+      %tbody
+        %tr
+          %td 1
+          %td None of the time
+        %tr
+          %td 2
+          %td Rarely
+        %tr
+          %td 3
+          %td Some of the time
+        %tr
+          %td 4
+          %td Often
+        %tr
+          %td 5
+          %td All of the time
+
+%footer

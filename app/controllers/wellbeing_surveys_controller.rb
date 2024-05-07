@@ -9,7 +9,7 @@ class WellbeingSurveysController < ApplicationController
 
     # GET /wellbeing_surveys
     def index
-        @user_surveys = current_user.wellbeing_surveys
+        @user_surveys = current_user.wellbeing_surveys if current_user.present?
     end
     
 
@@ -22,6 +22,13 @@ class WellbeingSurveysController < ApplicationController
         else
             render :new, status: :unprocessable_entity
         end
+    end
+
+    def update_chart
+        attribute = params[:attribute]
+        @chart_data = WellbeingSurvey.where(user_id: current_user.id).group_by_day(:created_at).average(attribute)
+        @user_surveys = current_user.wellbeing_surveys if current_user.present?
+        render :index
     end
 
     private

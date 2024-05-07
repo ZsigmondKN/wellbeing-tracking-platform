@@ -166,6 +166,7 @@ GEM
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
     cgi (0.4.1)
+    chartkick (5.0.6)
     chronic (0.10.2)
     concurrent-ruby (1.2.3)
     crass (1.0.6)
@@ -210,6 +211,8 @@ GEM
       addressable (~> 2.8)
       rchardet (~> 1.8)
     globalid (1.2.1)
+      activesupport (>= 6.1)
+    groupdate (6.4.0)
       activesupport (>= 6.1)
     hamlit (3.0.3)
       temple (>= 0.8.2)
@@ -420,6 +423,7 @@ DEPENDENCIES
   capistrano-rails
   capistrano-rvm
   capybara
+  chartkick (~> 5.0)
   daemons
   database_cleaner
   delayed_job
@@ -430,6 +434,7 @@ DEPENDENCIES
   epi_deploy!
   factory_bot_rails
   faker
+  groupdate (~> 6.4)
   hamlit
   hamlit-rails
   launchy

@@ -109,3 +109,7 @@ group :test do
   gem 'simplecov'
   gem 'shoulda-matchers'
 end
+
+gem "chartkick", "~> 5.0"
+
+gem "groupdate", "~> 6.4"
