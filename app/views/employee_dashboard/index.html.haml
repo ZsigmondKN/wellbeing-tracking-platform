@@ -26,12 +26,9 @@
             - # = bar_chart User.group(:role).count
             = line_chart @wellbeing_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
                 xtitle: "Date taken", ytitle: "Score"
+                
           %div.dashboard-description
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut euismod lacus, 
-            eu consectetur turpis. Maecenas non erat pretium, gravida elit egestas, cursus massa. 
-            Morbi sit amet magna nec enim tempor hendrerit nec vel neque. Quisque interdum purus sapien, 
-            quis sodales lorem ultrices at. Suspendisse lorem lectus, malesuada sed urna non, faucibus iaculis est.
-            Nam vel rhoncus dolor, in imperdiet nibh. Nam dignissim laoreet ligula ut suscipit.
+            This is where you will oversee your wellbeing progress.
       %div(class="col")
         .dashboard-box
           %div.dashboard-header 

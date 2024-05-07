@@ -13,6 +13,15 @@ User.create!(email: "user@sheffield.ac.uk", company_code: "2", department: "HR",
 User.create!(email: "testing1@sheffield.ac.uk", company_code: "1", department: "IT", role: "user", password: 'testing1', password_confirmation: 'testing1')
 User.create!(email: "testing2@sheffield.ac.uk", company_code: "1", department: "Marketing", role: "user", password: 'testing2', password_confirmation: 'testing2')
 
+
+WellbeingSurvey.create(user_id: 1, optimism: 5, useful: 3, relaxed: 4, problems: 5, thinking: 1, closeness: 2, decisiveness: 1)
+WellbeingSurvey.create(user_id: 2, optimism: 3, useful: 4, relaxed: 2, problems: 2, thinking: 4, closeness: 5, decisiveness: 3)
+WellbeingSurvey.create(user_id: 16, optimism: 2, useful: 3, relaxed: 1, problems: 4, thinking: 2, closeness: 3, decisiveness: 2)
+WellbeingSurvey.create(user_id: 16, optimism: 4, useful: 5, relaxed: 3, problems: 1, thinking: 5, closeness: 4, decisiveness: 5)
+WellbeingSurvey.create(user_id: 16, optimism: 1, useful: 2, relaxed: 1, problems: 5, thinking: 1, closeness: 1, decisiveness: 2)
+WellbeingSurvey.create(user_id: 16, optimism: 3, useful: 4, relaxed: 5, problems: 2, thinking: 4, closeness: 3, decisiveness: 4)
+WellbeingSurvey.create(user_id: 16, optimism: 3, useful: 4, relaxed: 5, problems: 2, thinking: 1, closeness: 3, decisiveness: 4)
+
 # Array of hashes representing dummy data
 companies = [
   {company_name: "Company A", company_code: "1"},

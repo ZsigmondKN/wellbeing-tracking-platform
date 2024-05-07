@@ -10,7 +10,8 @@ class EmployeeDashboardController < ApplicationController
   end
   def update_chart
     attribute = params[:attribute]
-    @chart_data = WellbeingSurvey.where(user_id: current_user.id).group_by_day(:created_at).average(:confidence)
+    # group_by_day(:created_at)
+    @chart_data = WellbeingSurvey.where(user_id: current_user.id).average(:optimism)
     @user_surveys = current_user.wellbeing_surveys if current_user.present?
     render :index
 end
