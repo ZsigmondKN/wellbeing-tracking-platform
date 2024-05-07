@@ -17,62 +17,71 @@
           %br 
           = link_to 'Notify your employees for new survey', "/survey_history", class: 'stbtn', style: 'text-decoration: none;', data: {bs_toggle: "modal", bs_target: "#popup-modal"}
 
-  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#wellbeing-table' }, aria: { controls: 'wellbeing-table', expanded: 'false' } }
-    Wellbeing Survey [#{@wellbeings.size}]
-  %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#journey-table' }, aria: { controls: 'journey-table', expanded: 'false' } }
-    Journey Survey [#{@journey_surveys.size}]
-  
-  %button.btn.btn-outline-secondary.disabled
-    Profile Questions Completed: #{@profiles.size}/#{@employees.size}
+      
+  -if @employees.empty?
+    .card(style='margin-top: 5px; text-align: center;')
+      .card-header
+        %h3 This company has no employees
+      .card-footer
+        %li If this is a mistake try contacting the admin
+  -else 
+
+    %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#wellbeing-table' }, aria: { controls: 'wellbeing-table', expanded: 'false' } }
+      Wellbeing Survey [#{@wellbeings.size}]
+    %button.btn.btn-primary{type: :button, data: { bs_toggle: :collapse, bs_target: '#journey-table' }, aria: { controls: 'journey-table', expanded: 'false' } }
+      Journey Survey [#{@journey_surveys.size}]
+    
+    %button.btn.btn-outline-secondary.disabled
+      Profile Questions Completed: #{@profiles.size}/#{@employees.size}
 
 
-  .card(style='margin-top: 5px;')
-    .card-header(style='text-align: center;')
-      %h3 Surveys taken by your employees 
+    .card(style='margin-top: 5px;')
+      .card-header(style='text-align: center;')
+        %h3 Surveys taken by your employees 
 
-    #wellbeing-table.collapse
-      -if !@wellbeings.empty?
-        %table.table
-          %thead
-            %tr
-              %th Number
-              %th.sortable{:data-sort => :created_at} Date Answered
-              %th.sortable.float-end Type
-          %tbody
-            - @wellbeings.each_with_index do |wellbeing, index|
+      #wellbeing-table.collapse
+        -if !@wellbeings.empty?
+          %table.table
+            %thead
               %tr
-                %td= index + 1
-                %td= wellbeing.created_at
-                %td
-                  .btn-toolbar.float-end
-                    = link_to 'Wellbeing', "/wellbeing_surveys", class: 'btn btn-outline-secondary btn-sm'
-      - else 
-        %table.table
-          %thead
-            %tr 
-              %th Nobody has taken any wellbeing survey yet.
-        
-    #journey-table.collapse
-      -if !@journey_surveys.empty?
-        %table.table
-          %thead
-            %tr
-              %th Number
-              %th.sortable{:data-sort => :created_at} Date Answered
-              %th.float-end Type
-          %tbody
-            - @journey_surveys.each_with_index do |journey_survey, index|
+                %th Number
+                %th.sortable{:data-sort => :created_at} Date Answered
+                %th.sortable.float-end Type
+            %tbody
+              - @wellbeings.each_with_index do |wellbeing, index|
+                %tr
+                  %td= index + 1
+                  %td= wellbeing.created_at
+                  %td
+                    .btn-toolbar.float-end
+                      = link_to 'Wellbeing', "/wellbeing_surveys", class: 'btn btn-outline-secondary btn-sm'
+        - else 
+          %table.table
+            %thead
+              %tr 
+                %th Nobody has taken any wellbeing survey yet.
+          
+      #journey-table.collapse
+        -if !@journey_surveys.empty?
+          %table.table
+            %thead
               %tr
-                %td= index + 1
-                %td= journey_survey.created_at
-                %td
-                  .btn-toolbar.float-end
-                    = link_to 'Journey', "/journey_surveys", class: 'btn btn-outline-secondary btn-sm'
-      - else 
-        %table.table
-          %thead
-            %tr 
-              %th Nobody has taken any journey survey yet.
+                %th Number
+                %th.sortable{:data-sort => :created_at} Date Answered
+                %th.float-end Type
+            %tbody
+              - @journey_surveys.each_with_index do |journey_survey, index|
+                %tr
+                  %td= index + 1
+                  %td= journey_survey.created_at
+                  %td
+                    .btn-toolbar.float-end
+                      = link_to 'Journey', "/journey_surveys", class: 'btn btn-outline-secondary btn-sm'
+        - else 
+          %table.table
+            %thead
+              %tr 
+                %th Nobody has taken any journey survey yet.
     
   #popup-modal.modal.fade
     .modal-dialog
