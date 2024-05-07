@@ -13,7 +13,7 @@
         = link_to "Edit Account", '/account/edit', class: 'btn btn-outline-secondary ms-1 btn-lg'
       
       %button.alert.flex-item
-        = link_to "Change password", '/account/edit/password', class: 'btn btn-outline-secondary ms-1 btn-lg'
+        = link_to "Change password", '/account/password', class: 'btn btn-outline-secondary ms-1 btn-lg'
 
       %button.alert.flex-item
         = link_to "Delete Account", '/account/edit/delete', class: 'btn btn-danger btn-outline-secondary ms-1 btn-lg', style: "color: white"
@@ -25,8 +25,10 @@
           .card-header
             %h4 Your account:
           .card-body
-            %h5= "Email: #{@current_user.email}"
-            %h5= "Company Code: #{@current_user.company_code}"
-            %h5= "Department: #{@current_user.department}"
+            -# puts "Current user: #{current_user.inspect}"
+            - if user_signed_in? 
+              %h5= "Email: #{@current_user.email}"
+              %h5= "Company Code: #{@current_user.company_code}"
+              %h5= "Department: #{@current_user.department}"
 
             
