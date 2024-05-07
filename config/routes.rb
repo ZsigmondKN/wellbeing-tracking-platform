@@ -24,6 +24,7 @@ Rails.application.routes.draw do
   get 'account/edit/password', to: 'account#change_password'
   get 'account/edit/delete', to: 'account#destroy'
   get 'survey_calendar', to: 'survey_calendar#index'
+  resources :support, only: [:index]
   resources :employee_dashboard, only: [:index]
   resources :manager_dashboard, only: [:index]
   resources :admin_dashboard, only: [:index]
