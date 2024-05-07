@@ -26,7 +26,7 @@
     - if user_signed_in?
       - if current_user.admin?
         = render partial: 'layouts/admin_header'
-      - if current_user.manager?
+      - elsif current_user.manager?
         = render partial: 'layouts/manager_header'
       - else
         = render partial: 'layouts/employee_header'

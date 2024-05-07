@@ -1,11 +1,6 @@
 
 %section
 
-  - if @current_user.errors.any?
-    - @User.errors.full_messages.each do |message|
-      %h3= message
-  %br/
-
   %h2.center Edit the following details:
   %div.center
     = simple_form_for(@current_user) do |f|
