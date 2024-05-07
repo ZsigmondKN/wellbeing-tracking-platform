@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   get '/home', to: 'pages#home'
 
   get 'employee_dashboard', to: 'employee_dashboard#index'
+  post 'employee_dashboard/update_chart', to: 'employee_dashboard#update_chart'
   get 'manager_dashboard', to: 'manager_dashboard#index'
   get 'admin_dashboard', to: 'admin_dashboard#index'
   # get 'account', to: 'account#index'

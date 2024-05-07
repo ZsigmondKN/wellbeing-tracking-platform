@@ -13,6 +13,23 @@ RSpec.describe WellbeingSurveysController, type: :controller do
       get :index
       expect(response).to be_successful
     end
+
+    it 'assigns the wellbeing surveys of the current user to @user_surveys and calculates the average of a certain attribute grouped by day' do
+      user = User.create!(email: 'test@example.com', password: 'password') # Create a user
+      sign_in user # Sign in the user
+    
+      # Create some wellbeing surveys for the user
+      WellbeingSurvey.create!(valid_attributes.merge(user: user, created_at: 1.day.ago))
+      WellbeingSurvey.create!(valid_attributes.merge(user: user, created_at: 2.days.ago))
+    
+      get :update_chart, params: { attribute: 'optimism' }
+    
+      expect(assigns(:user_surveys)).to eq(user.wellbeing_surveys)
+      expect(assigns(:chart_data)).to eq({
+        1.day.ago.to_date => 3,
+        2.days.ago.to_date => 3
+      })
+    end
   end
 
   describe "GET #new" do

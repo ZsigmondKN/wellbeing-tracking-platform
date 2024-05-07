@@ -1,16 +1,12 @@
 class ClientsController < ApplicationController
-  before_action :set_clients, only: %i[ edit update destroy ]
+  before_action :set_clients, only: %i[ show edit update destroy ]
 
   def index
     @clients = Client.all
   end
 
   def show
-    @client = Client.find(params[:id])
     @manager = User.find_by(company_code: @client.company_code, role: 1)
-    unless @client
-      redirect_to clients_path, alert: "Client doesn't exist."
-    end
   end
 
   def new
@@ -53,6 +49,8 @@ class ClientsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_clients
       @client = Client.find(params[:id])
+    rescue ActiveRecord::RecordNotFound
+      redirect_to clients_path, alert: "Client doesn't exist."
     end
 
     # Only allow a list of trusted parameters through.

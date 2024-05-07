@@ -25,6 +25,15 @@ RSpec.describe ClientsController, type: :controller do
       get :show, params: { id: client.to_param }
       expect(assigns(:client)).to eq(client)
     end
+
+    context 'when the client does not exist' do
+      it 'redirects to the clients index page with an alert' do
+        get :show, params: { id: 'nonexistent' }
+    
+        expect(response).to redirect_to(clients_path)
+        expect(flash[:alert]).to eq("Client doesn't exist.")
+      end
+    end
   end
 
   describe "GET #new" do
@@ -41,6 +50,23 @@ RSpec.describe ClientsController, type: :controller do
       client = Client.create! valid_attributes
       get :edit, params: { id: client.to_param }
       expect(assigns(:client)).to eq(client)
+    end
+  end
+
+  describe "DELETE #destroy" do
+    context 'when the client exists' do
+      it 'deletes the client and redirects to the clients index page with a notice' do
+        user = FactoryBot.create(:user)
+        valid_attributes = { company_name: 'Test Company', user_attributes: { email: Faker::Internet.unique.email, password: user.password } }
+        client = Client.create! valid_attributes
+
+        expect {
+          delete :destroy, params: { id: client.id }
+        }.to change(Client, :count).by(-1)
+
+        expect(response).to redirect_to(clients_path)
+        expect(flash[:notice]).to eq("Client was successfully deleted.")
+      end
     end
   end
 
