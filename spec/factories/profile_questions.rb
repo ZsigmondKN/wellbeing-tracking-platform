@@ -34,6 +34,7 @@
 #
 FactoryBot.define do
   factory :profile_question do
+    user_id { 1 }
     has_care_respon { 1 }
     care_respon_value { 1 }
     has_dv { 1 }
@@ -51,5 +52,6 @@ FactoryBot.define do
     alcohol { 1 }
     drugs { 1 }
     internet { 1 }
+    created_at { Time.new(2022, 1, 1)}
   end
 end
