@@ -33,4 +33,7 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class ProfileQuestion < ApplicationRecord
+  belongs_to :user
+
+  validates :alcohol, :care_respon_value, :debt_issues, :drugs, :exercises, :has_care_respon, :has_disability, :has_dv, :internet, :manage_finances, :negative_impact, :smokes, :work_stress, presence: true
 end
