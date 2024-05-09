@@ -1,0 +1,21 @@
+.container
+  %h1 Employee Details
+  %br
+  %table.table.table-striped
+    %tbody
+      %tr
+        %th ID
+        %td= @employee.id
+      %tr
+        %th Company Code
+        %td= @employee.company_code
+      %tr
+        %th Email
+        %td= @employee.email
+      %tr
+        %th Department
+        %td= @employee.department
+      %tr
+        %th Role
+        %td= @employee.role
+  = link_to 'Back to Employees List', employees_list_index_path, class: 'btn btn-primary'

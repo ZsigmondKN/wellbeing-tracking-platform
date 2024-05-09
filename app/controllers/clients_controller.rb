@@ -1,16 +1,12 @@
 class ClientsController < ApplicationController
-  before_action :set_clients, only: %i[ edit update destroy ]
+  before_action :set_clients, only: %i[ show edit update destroy ]
 
   def index
     @clients = Client.all
   end
 
   def show
-    @client = Client.find(params[:id])
     @manager = User.find_by(company_code: @client.company_code, role: 1)
-    unless @client
-      redirect_to clients_path, alert: "Client doesn't exist."
-    end
   end
 
   def new
@@ -34,10 +30,13 @@ class ClientsController < ApplicationController
   end
   
   def update
-    if @client.update(client_params)
-      redirect_to client_path, notice: "Client was successfully updated.", status: :see_other
+    @client = Client.find(params[:id])
+    @user = User.find_by(company_code: client_params[:company_code])
+    
+    if @user && @client.update(client_params)
+      redirect_to @client, notice: "Client was successfully updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit
     end
   end
 
@@ -50,10 +49,12 @@ class ClientsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_clients
       @client = Client.find(params[:id])
+    rescue ActiveRecord::RecordNotFound
+      redirect_to clients_path, alert: "Client doesn't exist."
     end
 
     # Only allow a list of trusted parameters through.
     def client_params
-      params.require(:client).permit(:company_name, :company_code, user_attributes: [:id, :email, :password])
+      params.require(:client).permit(:company_name, :company_code, :user_id, user_attributes: [:id, :email, :password, :company_code])
     end  
 end

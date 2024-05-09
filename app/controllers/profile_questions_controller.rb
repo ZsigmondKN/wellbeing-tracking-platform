@@ -53,6 +53,6 @@ class ProfileQuestionsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def profile_question_params
-      params.require(:profile_question).permit(:has_care_respon, :care_respon_value, :has_dv, :has_disability, :neurodiversity, :disability_type, :health_support_needed, :work_stress, :negative_impact, :improvement, :manage_finances, :debt_issues, :smokes, :exercises, :alcohol, :drugs, :internet)
+      params.require(:profile_question).permit(:has_care_respon, :care_respon_value, :has_dv, :has_disability, :neurodiversity, :disability_type, :health_support_needed, :work_stress, :negative_impact, :improvement, :manage_finances, :debt_issues, :smokes, :exercises, :alcohol, :drugs, :internet, :user_id)
     end
 end
