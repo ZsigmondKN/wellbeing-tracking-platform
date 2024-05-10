@@ -22,7 +22,7 @@
         .dashboard-box
           %div.dashboard-header 
             Wellbeing Statistics:
-          %div.dashboard-diagram 
+          %div(class= "margin:10em")
             - # = bar_chart User.group(:role).count
             = line_chart @wellbeing_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
                 xtitle: "Date taken", ytitle: "Score"
@@ -41,7 +41,7 @@
         .dashboard-box
           %div.dashboard-header 
             Your Journey so far:  
-          %div.dashboard-diagram 
+          %div(class= "margin:10em")
             - # = pie_chart [["Football", 10], ["Basketball", 5]]
             - # = line_chart [["2021-01-01", 2], ["2021-01-02", 3]]
             - # = column_chart [["Football", 10], ["Basketball", 5]]

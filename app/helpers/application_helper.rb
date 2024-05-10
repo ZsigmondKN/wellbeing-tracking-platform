@@ -59,4 +59,28 @@ module ApplicationHelper
     def barchart_data(array1, array2)
         data = [["Wb", average_point_wb(array1)], ["Jq", average_point_jq(array2)]]
     end
+    def map_chart(data)
+        data.map {|manager| { name: manager.company_name, data: (employee_list(manager.company_code)).count}}
+    end
+    def surveys_data_all(surveys_type)
+        if surveys_type = "Wellbeing"
+            @surveys_chart = WellbeingSurvey.group_by_day(:created_at).average(:optimism)
+            @surveys_chart2 = WellbeingSurvey.group_by_day(:created_at).average(:useful)
+            @surveys_chart3 = WellbeingSurvey.group_by_day(:created_at).average(:relaxed)
+            @surveys_chart4 = WellbeingSurvey.group_by_day(:created_at).average(:problems)
+            @surveys_chart5 = WellbeingSurvey.group_by_day(:created_at).average(:thinking)
+            @surveys_chart6 = WellbeingSurvey.group_by_day(:created_at).average(:closeness)
+            @surveys_chart7 = WellbeingSurvey.group_by_day(:created_at).average(:decisiveness)
+            @total_chart = @surveys_chart.merge(@surveys_chart2, @surveys_chart3, @surveys_chart4, @surveys_chart5, @surveys_chart6, @surveys_chart7)
+        else
+            @surveys_chart = WellbeingSurvey.group_by_day(:created_at).average(:optimism)
+            @surveys_chart2 = WellbeingSurvey.group_by_day(:created_at).average(:useful)
+            @surveys_chart3 = WellbeingSurvey.group_by_day(:created_at).average(:relaxed)
+            @surveys_chart4 = WellbeingSurvey.group_by_day(:created_at).average(:problems)
+            @surveys_chart5 = WellbeingSurvey.group_by_day(:created_at).average(:thinking)
+            @surveys_chart6 = WellbeingSurvey.group_by_day(:created_at).average(:closeness)
+            @surveys_chart7 = WellbeingSurvey.group_by_day(:created_at).average(:decisiveness)
+            @total_chart = @surveys_chart.merge(@surveys_chart2, @surveys_chart3, @surveys_chart4, @surveys_chart5, @surveys_chart6, @surveys_chart7)
+        end
+    end
 end
