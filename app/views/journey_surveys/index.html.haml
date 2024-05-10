@@ -21,7 +21,7 @@
   .card(style='margin: 1em;')
     .card-header(style='text-align: center;')
       %h2 Statistics
-    = line_chart @journey_data, dataset: { spanGaps: true }, xmin: Date.today << 1, xmax: Date.today >> 1,
+    = line_chart @journey_data, dataset: { spanGaps: true },
                 xtitle: "Date taken", ytitle: "Score"
 
   .card
