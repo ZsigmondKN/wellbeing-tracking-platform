@@ -8,12 +8,13 @@ class JourneySurveysController < ApplicationController
   
   # GET /journey_surveys
   def index
+    @title_journey = ["Confidence", "Wellbeing", "Relationship", "Financial", "Stress", "Alcohol", "Exercise"]
+    
     if current_user.admin?
       @journey_surveys = JourneySurvey.all
       @journey_data = @title_journey.map {|goal| { name: goal, data: JourneySurvey.group_by_hour(:created_at).average(goal)}}
     else
       @journey_surveys = current_user.journey_surveys
-      @title_journey = ["Confidence",	"Wellbeing",	"Relationship",	"Financial",	"Stress",	"Alcohol",	"Exercise"]
       @journey_data = @title_journey.map {|goal| { name: goal, data: JourneySurvey.where(user_id: current_user.id).group_by_day(:created_at).average(goal)}}
     end
   end

@@ -63,7 +63,7 @@ module ApplicationHelper
         data.map {|manager| { name: manager.company_name, data: (employee_list(manager.company_code)).count}}
     end
     def surveys_data_all(surveys_type)
-        if surveys_type = "Wellbeing"
+        if surveys_type == "Wellbeing"
             @surveys_chart = WellbeingSurvey.group_by_day(:created_at).average(:optimism)
             @surveys_chart2 = WellbeingSurvey.group_by_day(:created_at).average(:useful)
             @surveys_chart3 = WellbeingSurvey.group_by_day(:created_at).average(:relaxed)
