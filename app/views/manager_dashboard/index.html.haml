@@ -5,7 +5,8 @@
         %div.dashboard-header 
           Participants last month:
         %div.dashboard-diagram 
-          = image_pack_tag 'images/chart_example_1.png', class: 'placeholder-picture new-class'
+          = line_chart @wellbeing_data, dataset: { spanGaps: true },
+            xtitle: "Date taken", ytitle: "Score"
         %div.dashboard-description
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut euismod lacus, eu consectetur turpis. Maecenas non erat pretium, gravida elit egestas, cursus massa. Morbi sit amet magna nec enim tempor hendrerit nec vel neque. Quisque interdum purus sapien, quis sodales lorem ultrices at. Suspendisse lorem lectus, malesuada sed urna non, faucibus iaculis est. Nam vel rhoncus dolor, in imperdiet nibh. Nam dignissim laoreet ligula ut suscipit.
         %div.dashboard-button-box
@@ -15,7 +16,8 @@
         %div.dashboard-header 
           Satisfied Emploies:  
         %div.dashboard-diagram 
-          = image_pack_tag 'images/chart_example_2.png', class: 'placeholder-picture new-class'
+          = line_chart @journey_data, dataset: { spanGaps: true },
+            xtitle: "Date taken", ytitle: "Score"
         %div.dashboard-description
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut euismod lacus, eu consectetur turpis. Maecenas non erat pretium, gravida elit egestas, cursus massa. Morbi sit amet magna nec enim tempor hendrerit nec vel neque. Quisque interdum purus sapien, quis sodales lorem ultrices at. Suspendisse lorem lectus, malesuada sed urna non, faucibus iaculis est. Nam vel rhoncus dolor, in imperdiet nibh. Nam dignissim laoreet ligula ut suscipit.
         %div.dashboard-button-box

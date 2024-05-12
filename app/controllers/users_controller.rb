@@ -19,16 +19,19 @@ class UsersController < ApplicationController
   def update
     @user = User.find(params[:id])
     if @user.update(user_params)
-      redirect_to account_path
+      redirect_to account_index_path, notice: "You have updated your account."
     else
-      render "account/index" , status: :unprocessable_entity
+      render "pages/home" , status: :unprocessable_entity
+      flash[:alert] = "Cannot edit account."
     end
   end
+
 
   def destroy
     session[:user_id]
     @user = User.find(params[:id])
     @user.destroy
+    redirect_to users_url
   end
 
   private

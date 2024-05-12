@@ -23,6 +23,7 @@
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
+  has_many :clients
   has_many :journey_surveys
   has_many :profile_questions, dependent: :destroy
 

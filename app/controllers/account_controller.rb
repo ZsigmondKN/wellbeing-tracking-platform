@@ -1,17 +1,22 @@
 class AccountController < ApplicationController
+
+  before_action :set_current_user
+
   def index
-    @current_user = current_user
   end
 
   def show
-    @current_user = current_user
   end
 
   def change_password
-    @current_user = current_user
   end
 
   def destroy 
+  end
+
+  private
+
+  def set_current_user
     @current_user = current_user
   end
 

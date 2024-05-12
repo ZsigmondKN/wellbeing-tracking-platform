@@ -13,10 +13,10 @@
     %thead
       %tr
         %th Company Name
-        %th Code
+        %th(class="col-md-auto") Code
         %th Amount of Employees
         %th Manager In Charge
-        %th Statistics
+        %th Average Score Statistics
         %th Survey History
 
     %tbody
@@ -26,6 +26,9 @@
           %td= manager.company_code || 'Nil'
           %td= employee_list(manager.company_code).count
           %td= find_manager(manager.company_code)&.email || '(No manager found)'
-          %td Stats
+          %td= bar_chart barchart_data(latest_wellbeings(manager.company_code),
+          latest_journeys(manager.company_code)), stacked: true,
+          colors: ["#FFA500", "#800080"], height: "50px", max: 5,
+          library: { scales: { x: {ticks: {display: false}},y: {ticks: {display: true}}} } || 'No data found'
           %td
             = link_to 'History', survey_history_index_path(manager_code: manager.company_code), method: :get, class: 'button page-button'
