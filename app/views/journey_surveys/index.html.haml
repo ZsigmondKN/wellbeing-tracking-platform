@@ -19,6 +19,15 @@
           = link_to 'Ready for another submission?', new_journey_survey_path, class: 'stbtn', style: 'text-decoration: none;'
 
   .card
+    - if @attribute && @chart_data
+      = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}}}, xtitle: "Date", ytitle: "Value"
+
+  = form_tag journey_surveys_path, method: :get do
+    = select_tag :attribute, options_for_select(["Confidence", "Wellbeing","Relationship","Financial","Stress","Alcohol","Exercise"])
+    = submit_tag "View Chart", class: "btn btn-primary"
+
+
+  .card
     - if @journey_surveys.empty?
       .card-header(style='text-align: center;')
         %h3 No Surveys Taken Yet

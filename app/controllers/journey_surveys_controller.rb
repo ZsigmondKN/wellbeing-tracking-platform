@@ -13,6 +13,11 @@ class JourneySurveysController < ApplicationController
     else
       @journey_surveys = current_user.journey_surveys
     end
+
+    if params[:attribute].present?
+      @attribute = params[:attribute]
+      @chart_data = @journey_surveys.group_by_day(:created_at).average(@attribute)
+    end
   end
 
   # GET /journey_surveys/1

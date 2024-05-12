@@ -11,7 +11,7 @@
         %h2.tracking-in-expand Wellbeing Survey 
         %ul.tracking-in-expand
           %li How Are You Today?
-          %li Questions designed to checkin on how you are doing
+          %li Questions designed to check-in on how you are doing
           %li You can track any changes over the time
           %li * If multiple surveys are taken on the same day, an average value will be produced for that day
           %br 
@@ -21,8 +21,8 @@
     = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}}}, xtitle: "Date", ytitle: "Value"
   
   = form_tag({controller: "wellbeing_surveys", action: "update_chart" }, method: "get") do
-    = select_tag :attribute, options_for_select(["optimism", "useful", "relaxed", "problems", "thinking", "closeness", "decisiveness"])
-    = submit_tag "Update Chart"
+    = select_tag :attribute, options_for_select(["Optimism", "Useful", "Relaxed", "Problems", "Thinking", "Closeness", "Decisiveness"])
+    = submit_tag "View Chart", class: "btn btn-primary"
 
   .card
     - if @user_surveys.empty?
