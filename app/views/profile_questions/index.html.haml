@@ -6,7 +6,8 @@
       %ul.tracking-in-expand
         %li These are one off questions that can be part of a users profile
         %br
-        = link_to 'Ready for submission?', new_profile_question_path, class: 'stbtn', style: 'text-decoration: none;'
+        - if not ProfileQuestion.exists?
+          = link_to 'Ready for submission?', new_profile_question_path, class: 'stbtn', style: 'text-decoration: none;'
 .card
   .card-header.d-flex.align-items-center
     %span Listing Profile Questions

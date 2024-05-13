@@ -1,5 +1,6 @@
 class ProfileQuestionsController < ApplicationController
   before_action :set_profile_question, only: %i[ show edit update destroy ]
+  before_action :check_user!
 
   # GET /profile_questions
   def index
@@ -46,13 +47,20 @@ class ProfileQuestionsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_profile_question
-      @profile_question = ProfileQuestion.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def profile_question_params
-      params.require(:profile_question).permit(:has_care_respon, :care_respon_value, :has_dv, :has_disability, :neurodiversity, :disability_type, :health_support_needed, :work_stress, :negative_impact, :improvement, :manage_finances, :debt_issues, :smokes, :exercises, :alcohol, :drugs, :internet, :user_id)
+  # Use callbacks to share common setup or constraints between actions.
+  def set_profile_question
+    @profile_question = ProfileQuestion.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def profile_question_params
+    params.require(:profile_question).permit(:has_care_respon, :care_respon_value, :has_dv, :has_disability, :neurodiversity, :disability_type, :health_support_needed, :work_stress, :negative_impact, :improvement, :manage_finances, :debt_issues, :smokes, :exercises, :alcohol, :drugs, :internet, :user_id)
+  end
+
+  def check_user!
+    unless current_user&.user?
+      redirect_to root_path, alert: 'You are not authorized to access this page.'
     end
+  end
 end

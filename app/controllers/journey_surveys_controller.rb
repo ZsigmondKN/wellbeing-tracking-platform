@@ -1,19 +1,20 @@
 class JourneySurveysController < ApplicationController
   before_action :set_journey_survey, only: %i[ show edit update destroy ]
   before_action :set_journey_surveys, only: [:new]
+  before_action :check_user!
 
   def admin
     @journey_surveys = JourneySurvey.column_names
   end
-  
+
   # GET /journey_surveys
   def index
     if current_user.admin?
       @journey_surveys = JourneySurvey.all
     else
       @journey_surveys = current_user.journey_surveys
-      @title_journey = ["Confidence",	"Wellbeing",	"Relationship",	"Financial",	"Stress",	"Alcohol",	"Exercise"]
-      @journey_data = @title_journey.map {|goal| { name: goal, data: JourneySurvey.where(user_id: current_user.id).group_by_hour(:created_at).average(goal)}}
+      @title_journey = ["Confidence", "Wellbeing", "Relationship", "Financial", "Stress", "Alcohol", "Exercise"]
+      @journey_data = @title_journey.map { |goal| { name: goal, data: JourneySurvey.where(user_id: current_user.id).group_by_hour(:created_at).average(goal) } }
     end
   end
 
@@ -57,17 +58,24 @@ class JourneySurveysController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_journey_survey
-      @journey_survey = JourneySurvey.find(params[:id])
-    end
 
-    def set_journey_surveys
-      @journey_surveys = JourneySurvey.column_names
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_journey_survey
+    @journey_survey = JourneySurvey.find(params[:id])
+  end
 
-    # Only allow a list of trusted parameters through.
-    def journey_survey_params
-      params.require(:journey_survey).permit(:confidence, :wellbeing, :relationship, :financial, :stress, :alcohol, :exercise, :user_id)
+  def set_journey_surveys
+    @journey_surveys = JourneySurvey.column_names
+  end
+
+  # Only allow a list of trusted parameters through.
+  def journey_survey_params
+    params.require(:journey_survey).permit(:confidence, :wellbeing, :relationship, :financial, :stress, :alcohol, :exercise, :user_id)
+  end
+
+  def check_user!
+    unless current_user&.user?
+      redirect_to root_path, alert: 'You are not authorized to access this page.'
     end
+  end
 end
