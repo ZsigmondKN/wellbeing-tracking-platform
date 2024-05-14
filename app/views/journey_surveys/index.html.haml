@@ -24,13 +24,15 @@
     = line_chart @journey_data, dataset: { spanGaps: true },
                 xtitle: "Date taken", ytitle: "Score"
 
-  .card
-    - if @attribute && @chart_data
-      = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}}}, xtitle: "Date", ytitle: "Value"
+  .card(style='margin: 1em;')
+    %h2 View Specific Statistics
+    .card-header(style='text-align: center;')
+      - if @attribute && @chart_data
+        = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}},  spanGaps: true }, xtitle: "Date taken", ytitle: "Score"
 
   = form_tag journey_surveys_path, method: :get do
     = select_tag :attribute, options_for_select(["Confidence", "Wellbeing","Relationship","Financial","Stress","Alcohol","Exercise"])
-    = submit_tag "View Chart", class: "btn btn-primary"
+    = submit_tag "View Statistic", class: "btn btn-primary"
 
 
   .card

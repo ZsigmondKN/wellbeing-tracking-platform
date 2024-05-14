@@ -10,6 +10,10 @@ class WellbeingSurveysController < ApplicationController
     # GET /wellbeing_surveys
     def index
         @user_surveys = current_user.wellbeing_surveys if current_user.present?
+        @title_wellbeing = ["Optimism", "Useful", "Relaxed", "Problems", "Thinking", "Closeness", "Decisiveness"]
+
+        @wellbeing_surveys = current_user.wellbeing_surveys
+        @wellbeing_data = @title_wellbeing.map {|goal| { name: goal, data: WellbeingSurvey.where(user_id: current_user.id).group_by_day(:created_at).average(goal)}}
     end
     
 
@@ -24,6 +28,7 @@ class WellbeingSurveysController < ApplicationController
         end
     end
 
+    #Used in the index for wb surveys. Needed to change attributes for graph
     def update_chart
         attribute = params[:attribute]
         @chart_data = WellbeingSurvey.where(user_id: current_user.id).group_by_day(:created_at).average(attribute)

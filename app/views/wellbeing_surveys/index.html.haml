@@ -17,14 +17,13 @@
           %br 
           = link_to 'Ready for another submission?', new_wellbeing_survey_path, class: 'stbtn', style: 'text-decoration: none;'
 
-  .card
-    = line_chart @chart_data, library: {scales: {y: {min:0, max: 5}}}, xtitle: "Date", ytitle: "Value"
-  
-  = form_tag({controller: "wellbeing_surveys", action: "update_chart" }, method: "get") do
-    = select_tag :attribute, options_for_select(["Optimism", "Useful", "Relaxed", "Problems", "Thinking", "Closeness", "Decisiveness"])
-    = submit_tag "View Chart", class: "btn btn-primary"
+  .card(style='margin: 1em;')
+    .card-header(style='text-align: center;')
+      %h2 Statistics
+    = line_chart @wellbeing_data, dataset: { spanGaps: true },
+                xtitle: "Date taken", ytitle: "Score"
 
-  .card
+  .card(style='margin: 1em;')
     - if @user_surveys.empty?
       .card-header(style='text-align: center;')
         %h3 No Surveys Taken Yet
