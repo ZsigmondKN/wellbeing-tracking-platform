@@ -11,10 +11,6 @@
           %i.bi-house-fill
           Home
       %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-clipboard2-data
-          View Last Survey
-      %nav.navbar-nav
         = link_to '/survey_history', class: 'active nav-link' do
           %i.bi-pie-chart-fill
           View Survey History
@@ -26,10 +22,6 @@
         = link_to '/account', class: 'active nav-link' do
           %i.bi-person-circle
           Account
-      %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-gear-fill
-          Settings
       %nav.navbar-nav
         - if user_signed_in?
           = link_to destroy_user_session_path, method: :delete, class: 'active nav-link' do
