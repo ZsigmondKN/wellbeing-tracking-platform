@@ -29,7 +29,7 @@ class SurveyHistoryController < ApplicationController
   end
 
   def check_manager!
-    unless current_user&.manager?
+    unless current_user&.manager? || current_user&.admin?
       redirect_to root_path, alert: 'You are not authorized to access this page.'
     end
   end
