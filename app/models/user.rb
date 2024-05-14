@@ -24,10 +24,8 @@
 #
 class User < ApplicationRecord
   has_many :clients
-  has_many :journey_surveys
+  has_many :journey_surveys, dependent: :destroy
   has_many :profile_questions, dependent: :destroy
-
-
   has_many :wellbeing_surveys, dependent: :destroy
 
   # Include default devise modules. Others available are:
