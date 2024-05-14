@@ -1,4 +1,6 @@
 class AdminStatisticsController < ApplicationController
+  before_action :check_admin!
+
   def index
     # Getting all the manager
     @managers = User.where(role: 1)
@@ -11,5 +13,11 @@ class AdminStatisticsController < ApplicationController
     @profiles = ProfileQuestion.all
     @clients = Client.all
     @companies = Client.all
+  end
+
+  def check_admin!
+    unless current_user&.admin?
+      redirect_to root_path, alert: 'You are not authorized to access this page.'
+    end
   end
 end

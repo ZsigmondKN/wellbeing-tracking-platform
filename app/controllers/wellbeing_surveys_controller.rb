@@ -1,11 +1,12 @@
 class WellbeingSurveysController < ApplicationController
-    
-    before_action :authenticate_user!
 
-    # GET /wellbeing_surveys
-    def new
-        @wellbeing_survey = WellbeingSurvey.new
-    end
+  before_action :check_user!
+  before_action :authenticate_user!
+
+  # GET /wellbeing_surveys
+  def new
+    @wellbeing_survey = WellbeingSurvey.new
+  end
 
     # GET /wellbeing_surveys
     def index
@@ -17,16 +18,16 @@ class WellbeingSurveysController < ApplicationController
     end
     
 
-    # POST /wellbeing_surveys
-    def create
-        @wellbeing_survey = WellbeingSurvey.new(wellbeing_survey_params)
-        @wellbeing_survey.user_id = current_user.id
-        if @wellbeing_survey.save
-            redirect_to root_path, notice: "Wellbeing Survey was successfully saved."
-        else
-            render :new, status: :unprocessable_entity
-        end
+  # POST /wellbeing_surveys
+  def create
+    @wellbeing_survey = WellbeingSurvey.new(wellbeing_survey_params)
+    @wellbeing_survey.user_id = current_user.id
+    if @wellbeing_survey.save
+      redirect_to root_path, notice: "Wellbeing Survey was successfully saved."
+    else
+      render :new, status: :unprocessable_entity
     end
+  end
 
     #Used in the index for wb surveys. Needed to change attributes for graph
     def update_chart
@@ -36,10 +37,16 @@ class WellbeingSurveysController < ApplicationController
         render :index
     end
 
-    private
+  private
 
-    # Required params
-    def wellbeing_survey_params
-        params.require(:wellbeing_survey).permit(:user_id, :optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
+  # Required params
+  def wellbeing_survey_params
+    params.require(:wellbeing_survey).permit(:user_id, :optimism, :useful, :relaxed, :problems, :thinking, :closeness, :decisiveness)
+  end
+
+  def check_user!
+    unless current_user.present?
+      redirect_to root_path, alert: 'You are not authorized to access this page.'
     end
+  end
 end

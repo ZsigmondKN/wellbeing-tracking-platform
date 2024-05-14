@@ -23,10 +23,6 @@
           %i.bi-person-circle
           Account
       %nav.navbar-nav
-        = link_to '/', class: 'active nav-link' do
-          %i.bi-gear-fill
-          Settings
-      %nav.navbar-nav
         - if user_signed_in?
           = link_to destroy_user_session_path, method: :delete, class: 'active nav-link' do
             %i.bi-x
