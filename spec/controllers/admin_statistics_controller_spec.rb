@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe AdminStatisticsController, type: :controller do
   describe "GET #index" do
-    let(:user) { create(:user) } # Assumes you have a User factory defined
+    let(:user) { create(:user, role: 'admin') } # Assumes you have a User factory defined
 
     before do
       sign_in user

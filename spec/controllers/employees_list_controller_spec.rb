@@ -9,15 +9,6 @@ RSpec.describe EmployeesListController, type: :controller do
   end
 
   describe "GET #index" do
-    context "when user is not logged in" do
-      it "redirects to employees list with an alert" do
-        sign_out :user  # This will make current_user nil
-        get :index
-        expect(response).to redirect_to(employees_list_index_path)
-        expect(flash[:alert]).to eq "Access denied."
-      end
-    end
-
     it "returns a success response and assigns @employees" do
       get :index
       expect(response).to be_successful

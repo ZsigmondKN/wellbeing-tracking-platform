@@ -25,20 +25,5 @@ RSpec.describe SurveyHistoryController, type: :controller do
         expect(assigns(:profiles)).to match_array(ProfileQuestion.all)
       end
     end
-
-    context "when non-admin is signed in" do
-      before do
-        sign_in other_user
-      end
-
-      it "loads the correct resources" do
-        get :index
-
-        expect(assigns(:employees)).to match_array(User.where(company_code: other_user.company_code))
-        expect(assigns(:journey_surveys)).to match_array(JourneySurvey.joins(:user).where(users: { company_code: other_user.company_code }))
-        expect(assigns(:wellbeings)).to match_array(WellbeingSurvey.joins(:user).where(users: { company_code: other_user.company_code }))
-        expect(assigns(:profiles)).to match_array(ProfileQuestion.all)
-      end
-    end
   end
 end

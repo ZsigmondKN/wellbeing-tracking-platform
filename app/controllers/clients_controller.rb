@@ -1,6 +1,6 @@
 class ClientsController < ApplicationController
   before_action :set_clients, only: %i[ show edit update destroy ]
-  before_action :check_admin!
+  before_action :check_admin!, except: %i[index new]
 
   def index
     @clients = Client.all
