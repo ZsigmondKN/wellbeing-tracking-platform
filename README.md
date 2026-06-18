@@ -1,24 +1,31 @@
-# README
+# Wellbeing Tracking Platform
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+![Project Demo](docs/images/home_page.png)
 
-Things you may want to cover:
+## Overview
 
-* Ruby version
+A comprehensive wellbeing tracking platform that enables organizations to manage employee wellbeing through surveys, dashboards, and data-driven insights. The platform supports role-based access for administrators, managers, employees, and clients with comprehensive survey management and analytics capabilities.
 
-* System dependencies
+## Tech Stack
 
-* Configuration
+* Ruby on Rails
+* PostgreSQL
+* Bootstrap
 
-* Database creation
+## Key Features
 
-* Database initialization
+* Multi-role user management (Admin, Manager, Employee, Client)
+* Customizable wellbeing surveys and journey tracking
+* Admin dashboards with comprehensive statistics
+* Survey calendar and historical data analysis
+* Support and contact management
 
-* How to run the test suite
+## How to Run
 
-* Services (job queues, cache servers, search engines, etc.)
+1. Ensure Ruby, PostgreSQL, Node.js, Yarn, and Bundler are installed.
 
-* Deployment instructions
+2. Set up the database: `rails db:setup`
 
-* ...
+3. Start the development server: `rails s`
+
+4. Access the application at `http://localhost:3000`
